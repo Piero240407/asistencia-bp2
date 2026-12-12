@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asistencia OFICINA 2.4G</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-950 transition-colors duration-200">
+
+  <!-- ======================================================================= -->
+  <!-- ENCABEZADO CORPORATIVO Y ESTADO DE RED "OFICINA 2.4G"                   -->
+  <!-- ======================================================================= -->
+  <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-white shadow-lg border-b border-transparent dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Logo y Título -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-blue-600/30 border border-blue-400/40 flex items-center justify-center text-sky-400 shadow-inner">
+            <i data-lucide="wifi" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">Asistencia OFICINA 2.4G</h1>
+              <span id="quincenaHeaderBadge" class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/20 text-sky-300 border border-blue-400/30">
+                Quincena 1 (01 - 15)
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 dark:text-slate-400">Control de puntualidad, tolerancia 5 min y beneficio de desayuno</p>
+          </div>
+        </div>
+
+        <!-- Selector de Modo: Personal vs Administrador + Botón Modo Oscuro -->
+        <div class="flex items-center gap-2">
+          <div class="bg-slate-800/90 dark:bg-slate-900 p-1 rounded-xl flex items-center border border-slate-700 dark:border-slate-800">
+            <button id="navWorkerModeBtn" onclick="switchTopMode('worker')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-blue-600 text-white shadow flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+              <span>Personal</span>
+            </button>
+            <button id="navAdminModeBtn" onclick="switchTopMode('admin')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-300 hover:text-white flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              <span>Administrador</span>
+            </button>
+          </div>
+
+          <button id="themeToggleBtn" onclick="toggleThemeMode()" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema claro / oscuro" class="w-9 h-9 rounded-xl bg-slate-800/90 hover:bg-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-700 dark:border-slate-800 text-amber-300 dark:text-sky-300 flex items-center justify-center transition-colors cursor-pointer">
+            <i id="themeToggleIcon" data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- BANNER PROMINENTE DE ESTADO DE CONEXIÓN A "OFICINA 2.4G" -->
+      <div id="networkBanner" class="rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 transition-all bg-emerald-500/15 border border-emerald-400/50">
+        <div class="flex items-center gap-3">
+          <div id="networkBannerIcon" class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow">
+            <i data-lucide="wifi" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p id="networkBannerTitle" class="text-sm font-extrabold text-emerald-300">Conectado a OFICINA 2.4G</p>
+            <p id="networkBannerSub" class="text-xs text-emerald-100/85">Red empresarial verificada • Marcación de Entrada y Salida habilitada</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="timeSyncPill" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider bg-slate-800/80 text-sky-300 border border-sky-400/30 flex items-center gap-1">
+            <i data-lucide="shield" class="w-3 h-3"></i>
+            <span>Hora Verificada</span>
+          </span>
+          <span id="networkBannerPill" class="px-3 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500 text-slate-950">
+            RED AUTORIZADA
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- CONTENEDOR PRINCIPAL                                                    -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- MODO 1: VISTA DEL TRABAJADOR (LOGIN INDIVIDUAL Y PANEL PERSONAL)      -->
+    <!-- ===================================================================== -->
+    <section id="workerSection">
+
+      <!-- PANTALLA DE ACCESO INDIVIDUAL DEL TRABAJADOR -->
+      <div id="workerLoginView" class="max-w-md mx-auto bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 space-y-5">
+        <div class="text-center space-y-1.5">
+          <div class="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-sky-400 flex items-center justify-center mx-auto border border-blue-100 dark:border-blue-900/60 shadow-xs">
+            <i data-lucide="fingerprint" class="w-7 h-7"></i>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Ingreso de Personal</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Selecciona tu perfil o escribe tu DNI y tu PIN personal para ver tus asistencias y marcar.</p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Búsqueda rápida por DNI -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Buscar por DNI / Código</label>
+            <div class="relative">
+              <input type="text" id="workerLoginDniInput" oninput="filterWorkerLoginByDni(this.value)" placeholder="Ej. 74102938" maxlength="10" class="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl pl-9 pr-3 py-2.5 text-sm font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-3"></i>
+            </div>
+          </div>
+
+          <!-- Selector de Trabajador -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Trabajador</label>
+            <select id="workerLoginSelect" class="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <!-- Opciones dinámicas -->
+            </select>
+          </div>
+
+          <!-- PIN Personal de 4 dígitos -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">PIN Personal (4 dígitos)</label>
+            <input type="password" id="workerLoginPinInput" inputmode="numeric" maxlength="4" placeholder="••••" onkeydown="if(event.key==='Enter') loginWorker()" class="w-full text-center tracking-[0.5em] text-lg font-mono font-extrabold bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <button onclick="loginWorker()" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>Ingresar a Mi Panel</span>
+          </button>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-400 dark:text-slate-500 text-center">
+          Privacidad garantizada: cada colaborador visualiza únicamente su propio historial y estado de desayuno.
+        </div>
+      </div>
+
+      <!-- PANEL PRIVADO DEL TRABAJADOR AUTENTICADO -->
+      <div id="workerDashboardView" class="hidden space-y-5">
+
+        <!-- Barra Superior del Trabajador Activo -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="workerAvatarInitials" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-extrabold text-base flex items-center justify-center shadow">
+              MG
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 id="activeWorkerName" class="text-base font-extrabold text-slate-900 dark:text-white">María Gómez</h2>
+                <span id="activeWorkerDni" class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">DNI: 74102938</span>
+              </div>
+              <p id="activeWorkerSchedule" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Horario asignado: <strong>08:00 AM</strong> a <strong>05:00 PM</strong> • Tolerancia: <strong>5 min</strong>
+              </p>
+            </div>
+          </div>
+
+          <button onclick="logoutWorker()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Cerrar Sesión</span>
+          </button>
+        </div>
+
+        <!-- ALERTA DESTACADA DE INCIDENCIAS O CASTIGO SIN DESAYUNO -->
+        <div id="workerAlertBanner" class="hidden rounded-2xl p-4 border-2 shadow-sm flex items-start gap-3.5">
+          <div id="workerAlertIconBox" class="p-2.5 rounded-xl shrink-0">
+            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+          </div>
+          <div class="flex-1">
+            <h3 id="workerAlertTitle" class="text-sm font-extrabold uppercase tracking-wide"></h3>
+            <p id="workerAlertMessage" class="text-xs sm:text-sm mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- GRID PRINCIPAL: MARCACIÓN + ESTADO QUINCENAL Y DESAYUNO -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+          <!-- COLUMNA IZQUIERDA (7 cols): RELOJ Y BOTONES ENTRADA / SALIDA -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-5">
+              <!-- Reloj Digital -->
+              <div class="text-center bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-5 border border-slate-200/70 dark:border-slate-700/70">
+                <p id="workerClockDate" class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400">Cargando fecha...</p>
+                <div class="my-1.5 flex items-baseline justify-center gap-2">
+                  <span id="workerClockTime" class="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white tabular-nums">08:00:00</span>
+                  <span id="workerClockAmPm" class="text-base font-extrabold text-blue-600 dark:text-sky-400">AM</span>
+                </div>
+                <div id="workerLiveEvaluationBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 mt-1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>Evaluando horario...</span>
+                </div>
+              </div>
+
+              <!-- Aviso cuando Wi-Fi OFICINA 2.4G está desconectado -->
+              <div id="workerWifiLockNotice" class="hidden p-3.5 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800/60 text-red-800 dark:text-red-200 text-xs flex items-center gap-3">
+                <i data-lucide="wifi-off" class="w-5 h-5 text-red-600 dark:text-red-400 shrink-0"></i>
+                <div>
+                  <p class="font-extrabold">Marcación bloqueada por seguridad de red</p>
+                  <p class="mt-0.5">Conéctate a la red Wi-Fi <strong>OFICINA 2.4G</strong> para habilitar los botones de Entrada y Salida.</p>
+                </div>
+              </div>
+
+              <!-- Campo de Código Dinámico de Recepción (si está activo por el Admin) -->
+              <div id="workerDynamicCodeBox" class="hidden p-3.5 rounded-2xl bg-indigo-50/90 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/60 space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="workerDynamicCodeInput" class="text-xs font-extrabold text-indigo-950 dark:text-indigo-200 flex items-center gap-1.5">
+                    <i data-lucide="qr-code" class="w-4 h-4 text-indigo-600 dark:text-sky-400"></i>
+                    <span>Código Dinámico de Recepción (cambia cada 15s)</span>
+                  </label>
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-indigo-600 text-white">Presencial</span>
+                </div>
+                <input type="text" id="workerDynamicCodeInput" inputmode="numeric" maxlength="6" placeholder="Ingresa el código de 6 dígitos de pantalla" class="w-full text-center tracking-[0.35em] text-base font-mono font-black bg-white dark:bg-slate-900 border border-indigo-300 dark:border-indigo-700 text-slate-900 dark:text-white rounded-xl py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+
+              <!-- SOLO DOS BOTONES GRANDES: MARCAR ENTRADA Y MARCAR SALIDA -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <button id="btnMarkEntry" onclick="handlePunch('entry')" class="punch-btn p-4 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white shadow-lg shadow-blue-600/20 transition-all active:scale-[0.98] flex flex-col justify-between gap-3 text-left cursor-pointer">
+                  <div class="w-full flex items-center justify-between">
+                    <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                      <i data-lucide="log-in" class="w-5 h-5"></i>
+                    </span>
+                    <span id="todayEntryBadge" class="text-xs font-mono font-bold bg-black/25 px-2.5 py-1 rounded-lg">Pendiente</span>
+                  </div>
+                  <div>
+                    <p class="text-base font-extrabold tracking-tight">MARCAR ENTRADA</p>
+                    <p class="text-[11px] text-blue-100">Evalúa puntualidad y desayuno</p>
+                  </div>
+                </button>
+
+                <button id="btnMarkExit" onclick="handlePunch('exit')" class="punch-btn p-4 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 dark:from-slate-700 dark:to-slate-800 hover:from-slate-900 hover:to-black dark:hover:from-slate-600 dark:hover:to-slate-700 text-white shadow-lg shadow-slate-900/20 transition-all active:scale-[0.98] flex flex-col justify-between gap-3 text-left cursor-pointer">
+                  <div class="w-full flex items-center justify-between">
+                    <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                      <i data-lucide="log-out" class="w-5 h-5"></i>
+                    </span>
+                    <span id="todayExitBadge" class="text-xs font-mono font-bold bg-white/15 px-2.5 py-1 rounded-lg">Pendiente</span>
+                  </div>
+                  <div>
+                    <p class="text-base font-extrabold tracking-tight">MARCAR SALIDA</p>
+                    <p class="text-[11px] text-slate-300">Registra fin de jornada</p>
+                  </div>
+                </button>
+              </div>
+
+              <!-- Tarjeta de Resultado Inmediato tras Marcar -->
+              <div id="punchFeedbackBox" class="hidden rounded-2xl p-4 border transition-all">
+                <div class="flex items-start gap-3">
+                  <div id="punchFeedbackIcon" class="mt-0.5 shrink-0"></div>
+                  <div class="flex-1">
+                    <h4 id="punchFeedbackTitle" class="text-sm font-extrabold"></h4>
+                    <p id="punchFeedbackDesc" class="text-xs mt-1 leading-relaxed"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA (5 cols): ESTADO QUINCENAL Y DESAYUNO -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Estado de Quincena Actual</span>
+                <span id="workerQuincenaLabel" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-blue-800/60">
+                  Quincena 1 (01 - 15)
+                </span>
+              </div>
+
+              <!-- Contador de Incidencias (X / 3) -->
+              <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/70">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Incidencias acumuladas:</span>
+                  <span id="workerIncidentFraction" class="text-sm font-black px-2.5 py-0.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white">0 / 3</span>
+                </div>
+                <div class="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                  <div id="workerIncidentBar" class="h-full rounded-full transition-all duration-500 bg-emerald-500" style="width: 0%"></div>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
+                  Suman incidencia las llegadas dentro de los 5 min de tolerancia (+1 a +5 min) y las tardanzas mayores a 5 min. Se reinicia a 0 cada quincena.
+                </p>
+              </div>
+
+              <!-- Tarjeta Estado Beneficio de Desayuno -->
+              <div id="workerBreakfastStatusCard" class="rounded-2xl p-4 border bg-emerald-50 border-emerald-200 flex items-start gap-3">
+                <div id="workerBreakfastIcon" class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="coffee" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Beneficio de Desayuno</p>
+                  <h4 id="workerBreakfastTitle" class="text-sm font-extrabold text-emerald-950 mt-0.5">Activo (Dentro de tolerancia)</h4>
+                  <p id="workerBreakfastSub" class="text-xs text-emerald-800/90 mt-0.5 leading-relaxed">
+                    Recibes desayuno si llegas puntual o dentro de tus 5 min de tolerancia (hasta tu 2da incidencia).
+                  </p>
+                </div>
+              </div>
+
+              <!-- Resumen Rápido Personal -->
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <div class="bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/50 rounded-xl p-2.5 text-center">
+                  <p class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase">Puntuales</p>
+                  <p id="statWorkerPunctual" class="text-lg font-black text-emerald-700 dark:text-emerald-300">0</p>
+                </div>
+                <div class="bg-amber-50/70 dark:bg-amber-950/35 border border-amber-200/80 dark:border-amber-800/50 rounded-xl p-2.5 text-center">
+                  <p class="text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase">Tolerancia</p>
+                  <p id="statWorkerTolerance" class="text-lg font-black text-amber-700 dark:text-amber-300">0</p>
+                </div>
+                <div class="bg-red-50/70 dark:bg-red-950/35 border border-red-200/80 dark:border-red-800/50 rounded-xl p-2.5 text-center">
+                  <p class="text-[10px] font-bold text-red-700 dark:text-red-400 uppercase">Tarde &gt;5m</p>
+                  <p id="statWorkerLate" class="text-lg font-black text-red-700 dark:text-red-300">0</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HISTORIAL PERSONAL DETALLADO DEL TRABAJADOR -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Mi Historial de Asistencias y Tardanzas</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Detalle completo de tus días, horas exactas de llegada/salida y desayuno otorgado</p>
+            </div>
+            <span id="workerHistoryCountBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">0 registros</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <th class="py-3 px-3">Fecha y Día</th>
+                  <th class="py-3 px-3">Entrada</th>
+                  <th class="py-3 px-3">Estado Llegada</th>
+                  <th class="py-3 px-3">Desayuno</th>
+                  <th class="py-3 px-3">Salida</th>
+                  <th class="py-3 px-3">Estado Salida</th>
+                </tr>
+              </thead>
+              <tbody id="workerHistoryTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs">
+                <!-- Filas generadas por JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODO 2: VISTA DE ADMINISTRADOR (LOGIN PIN Y PANEL COMPLETO)           -->
+    <!-- ===================================================================== -->
+    <section id="adminSection" class="hidden">
+
+      <!-- LOGIN PIN DE ADMINISTRADOR -->
+      <div id="adminLoginView" class="max-w-md mx-auto bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 space-y-5">
+        <div class="text-center space-y-1.5">
+          <div class="w-14 h-14 rounded-2xl bg-slate-900 dark:bg-slate-800 text-sky-400 flex items-center justify-center mx-auto shadow border border-transparent dark:border-slate-700">
+            <i data-lucide="shield-check" class="w-7 h-7"></i>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Panel de Administrador</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Acceso exclusivo para supervisión general, reportes y gestión de quincena.</p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">PIN de Administrador</label>
+            <input type="password" id="adminLoginPinInput" inputmode="numeric" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter') loginAdmin()" class="w-full text-center tracking-[0.5em] text-lg font-mono font-extrabold bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <button onclick="loginAdmin()" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="unlock" class="w-4 h-4"></i>
+            <span>Acceder al Panel General</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DASHBOARD COMPLETO DE ADMINISTRADOR -->
+      <div id="adminDashboardView" class="hidden space-y-6">
+
+        <!-- Cabecera Admin y Pestañas -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="adminTabOverviewBtn" onclick="switchAdminTab('overview')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white shadow-xs flex items-center gap-1.5 transition-all cursor-pointer">
+              <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+              <span>Resumen &amp; Alertas</span>
+            </button>
+            <button id="adminTabReportsBtn" onclick="switchAdminTab('reports')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5 transition-all cursor-pointer">
+              <i data-lucide="file-bar-chart-2" class="w-4 h-4"></i>
+              <span>Reportes (Diario / Semanal / Mensual)</span>
+            </button>
+            <button id="adminTabSettingsBtn" onclick="switchAdminTab('settings')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5 transition-all cursor-pointer">
+              <i data-lucide="settings" class="w-4 h-4"></i>
+              <span>Personal, Quincena &amp; Red Wi-Fi</span>
+            </button>
+          </div>
+
+          <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-red-50 dark:bg-slate-800 dark:hover:bg-red-950/60 text-slate-700 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-300 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <span>Bloquear Panel</span>
+          </button>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SUB-VISTA ADMIN 1: RESUMEN GENERAL, ALERTAS Y % SALIDAS         -->
+        <!-- =============================================================== -->
+        <div id="adminOverviewTab" class="space-y-6">
+
+          <!-- Tarjetas KPI Globales de la Empresa -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1">
+                <span class="text-xs font-bold">Total Personal</span>
+                <i data-lucide="users" class="w-4 h-4 text-blue-600 dark:text-sky-400"></i>
+              </div>
+              <p id="kpiTotalWorkers" class="text-2xl font-black text-slate-900 dark:text-white">0</p>
+              <p id="kpiQuincenaInfo" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Quincena activa</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-amber-200 dark:border-amber-800/60">
+              <div class="flex items-center justify-between text-amber-700 dark:text-amber-400 mb-1">
+                <span class="text-xs font-bold">Al Límite (2/3 Incid.)</span>
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i>
+              </div>
+              <p id="kpiAtLimitCount" class="text-2xl font-black text-amber-600 dark:text-amber-400">0</p>
+              <p class="text-[11px] text-amber-700/80 dark:text-amber-300/80 mt-1">A 1 incidencia de perder desayuno</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-red-200 dark:border-red-800/60">
+              <div class="flex items-center justify-between text-red-700 dark:text-red-400 mb-1">
+                <span class="text-xs font-bold">Castigados (3+ Incid.)</span>
+                <i data-lucide="ban" class="w-4 h-4 text-red-600 dark:text-red-400"></i>
+              </div>
+              <p id="kpiPunishedCount" class="text-2xl font-black text-red-600 dark:text-red-400">0</p>
+              <p class="text-[11px] text-red-700/80 dark:text-red-300/80 mt-1">Sin desayuno toda la quincena</p>
+            </div>
+
+            <!-- KPI Porcentaje Global de Salidas Tempranas vs Puntuales/Tarde -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between text-slate-600 dark:text-slate-300 mb-1">
+                <span class="text-xs font-bold">Salidas Globales</span>
+                <i data-lucide="pie-chart" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span id="kpiGlobalEarlyExitPct" class="text-lg font-black text-rose-600 dark:text-rose-400">0%</span>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">temprano</span>
+                <span class="text-slate-300 dark:text-slate-700">|</span>
+                <span id="kpiGlobalNormalExitPct" class="text-lg font-black text-emerald-600 dark:text-emerald-400">0%</span>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">puntual/tarde</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex mt-2">
+                <div id="kpiGlobalEarlyExitBar" class="bg-rose-500 h-full" style="width: 0%"></div>
+                <div id="kpiGlobalNormalExitBar" class="bg-emerald-500 h-full" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MONITOR DE SEGURIDAD ANTI-FRAUDE Y CÓDIGO DINÁMICO DE RECEPCIÓN (15s) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-5 shadow-md border border-indigo-500/30 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-xl bg-indigo-500/30 border border-indigo-400/40 flex items-center justify-center text-sky-300">
+                    <i data-lucide="qr-code" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Token Presencial Oficina</h3>
+                    <p class="text-[11px] text-slate-300">Rota automáticamente cada 15s</p>
+                  </div>
+                </div>
+                <span id="adminDynamicCodeTimerBadge" class="px-2.5 py-1 rounded-lg bg-white/10 font-mono text-xs font-extrabold text-amber-300">15s</span>
+              </div>
+              <div class="bg-black/35 border border-white/10 rounded-2xl py-3 px-4 text-center">
+                <p id="adminDynamicCodeDisplay" class="text-3xl font-mono font-black tracking-[0.35em] text-white">000000</p>
+                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mt-2">
+                  <div id="adminDynamicCodeBar" class="h-full bg-sky-400 transition-all duration-500" style="width: 100%"></div>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-300 leading-snug">
+                Muestra este código en la pantalla de recepción. Nadie fuera de la oficina puede adivinarlo ni marcar desde casa.
+              </p>
+            </div>
+
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                  <i data-lucide="shield-alert" class="w-4 h-4 text-rose-500"></i>
+                  <span>Auditoría de Seguridad (Intentos Bloqueados)</span>
+                </h3>
+                <button onclick="clearSecurityLogs()" class="text-[11px] font-bold text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer">Limpiar</button>
+              </div>
+              <div id="adminSecurityLogsList" class="space-y-2 max-h-36 overflow-y-auto pr-1 text-xs">
+                <p class="text-slate-400 dark:text-slate-500 py-3 text-center">Sin intentos sospechosos o bloqueados registrados.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECCIÓN DESTACADA DE ALERTAS DE INCIDENCIAS EN VIVO -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="bell-ring" class="w-4 h-4 text-amber-500"></i>
+                <span>Alertas Activas de Incidencias y Desayuno (Quincena Actual)</span>
+              </h3>
+              <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500">Actualización automática</span>
+            </div>
+            <div id="adminLiveAlertsList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Tarjetas de alerta generadas por JS -->
+            </div>
+          </div>
+
+          <!-- TABLA COMPARATIVA DE TODOS LOS TRABAJADORES + % SALIDAS TEMPRANAS / TARDES -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Estado General por Trabajador y Porcentaje de Salidas</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Visualización completa de incidencias quincenales, derecho a desayuno y métricas de salida</p>
+              </div>
+              <button onclick="exportReportCSV('quincena')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                <span>Exportar Quincena a Excel</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <th class="py-3 px-3">Trabajador</th>
+                    <th class="py-3 px-3">Horario</th>
+                    <th class="py-3 px-3">Incidencias Quincena</th>
+                    <th class="py-3 px-3">Estado Desayuno</th>
+                    <th class="py-3 px-3">% Salidas Tempranas</th>
+                    <th class="py-3 px-3">% Salidas Puntuales / Tarde</th>
+                    <th class="py-3 px-3 text-right">Asistencia</th>
+                  </tr>
+                </thead>
+                <tbody id="adminAllWorkersTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs">
+                  <!-- Filas generadas por JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ASISTENCIA COMPLETA DE CADA PERSONAL (HISTORIAL DETALLADO POR COLABORADOR) -->
+          <div id="adminFullStaffAttendanceSection" class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Toda la Asistencia de Cada Personal</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Registro completo día por día de todas las asistencias de cada colaborador (entrada, retraso, desayuno, salida y estado)</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="adminEntryStatusFilterSelect" onchange="renderAdminStaffAttendance()" class="bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="ALL">Todas (Puntuales, Tol. y Tarde)</option>
+                  <option value="punctual">Solo Puntuales</option>
+                  <option value="tolerance">Solo Tolerancia</option>
+                  <option value="late">Solo Tardanzas</option>
+                </select>
+
+                <div class="relative">
+                  <input type="text" id="adminStaffSearchInput" oninput="renderAdminStaffAttendance()" placeholder="Buscar nombre o DNI..." class="bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl pl-8 pr-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 absolute left-2.5 top-2.5"></i>
+                </div>
+
+                <select id="adminStaffFilterSelect" onchange="renderAdminStaffAttendance()" class="bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="ALL">Todo el personal</option>
+                </select>
+
+                <button onclick="exportReportCSV('all')" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-black dark:bg-blue-600 dark:hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>Exportar Todo</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="adminStaffAttendanceContainer" class="space-y-4">
+              <!-- Tarjetas/tablas de asistencia completa por trabajador generadas por JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SUB-VISTA ADMIN 2: GENERADOR DE REPORTES (DIARIO/SEMANAL/MENSUAL)-->
+        <!-- =============================================================== -->
+        <div id="adminReportsTab" class="hidden space-y-5">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Generador de Reportes de Asistencia</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Consulta el rendimiento diario, semanal o mensual de todo tu equipo o de un trabajador específico</p>
+              </div>
+              <button onclick="exportCustomReportCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Descargar Reporte Excel (CSV)</span>
+              </button>
+            </div>
+
+            <!-- Controles de Filtro del Reporte -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Tipo de Periodo</label>
+                <select id="reportPeriodType" onchange="onReportFilterChange()" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="daily">Reporte Diario</option>
+                  <option value="weekly">Reporte Semanal (7 días)</option>
+                  <option value="monthly" selected>Reporte Mensual</option>
+                </select>
+              </div>
+
+              <div>
+                <label id="reportDateInputLabel" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Fecha dentro del Mes</label>
+                <input type="date" id="reportReferenceDate" onchange="renderAdminReport()" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Filtrar Trabajador</label>
+                <select id="reportWorkerFilter" onchange="renderAdminReport()" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="ALL">Todos los trabajadores</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col justify-end">
+                <div id="reportRangeBadge" class="bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800/60 text-blue-800 dark:text-sky-300 rounded-xl px-3 py-2 text-[11px] font-bold text-center">
+                  Periodo seleccionado
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabla Consolidada del Reporte -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <th class="py-3 px-3">Trabajador</th>
+                    <th class="py-3 px-3 text-center">Asistencias</th>
+                    <th class="py-3 px-3 text-center">Puntuales</th>
+                    <th class="py-3 px-3 text-center">Tolerancia (1-5m)</th>
+                    <th class="py-3 px-3 text-center">Tarde (&gt;5m)</th>
+                    <th class="py-3 px-3 text-center">Con Desayuno</th>
+                    <th class="py-3 px-3 text-center">Sin Desayuno</th>
+                    <th class="py-3 px-3 text-center">% Salida Temprana</th>
+                    <th class="py-3 px-3 text-center">% Salida Puntual/Tarde</th>
+                  </tr>
+                </thead>
+                <tbody id="adminReportTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs">
+                  <!-- Generado por JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Detalle Cronológico de Marcaciones del Periodo -->
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Detalle de Marcaciones en el Periodo Seleccionado</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60">
+                      <th class="py-2.5 px-3">Fecha</th>
+                      <th class="py-2.5 px-3">Trabajador</th>
+                      <th class="py-2.5 px-3">Entrada</th>
+                      <th class="py-2.5 px-3">Estado Llegada</th>
+                      <th class="py-2.5 px-3">Desayuno</th>
+                      <th class="py-2.5 px-3">Salida</th>
+                      <th class="py-2.5 px-3">Estado Salida</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminReportDetailBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs">
+                    <!-- Generado por JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SUB-VISTA ADMIN 3: PERSONAL, REINICIO QUINCENAL Y WI-FI         -->
+        <!-- =============================================================== -->
+        <div id="adminSettingsTab" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+          <!-- COLUMNA IZQUIERDA (7 cols): GESTIÓN DE PERSONAL -->
+          <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-5">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Gestión de Personal y Horarios</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Registra, edita o elimina colaboradores, horarios de entrada/salida y PIN personal</p>
+            </div>
+
+            <!-- Formulario Registrar / Editar Trabajador -->
+            <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 id="empFormTitle" class="text-xs font-extrabold uppercase tracking-wider text-blue-700 dark:text-sky-400">+ Registrar Nuevo Trabajador</h4>
+                <button id="cancelEditEmpBtn" onclick="cancelEditEmployee()" class="hidden text-[11px] font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white cursor-pointer">
+                  Cancelar edición
+                </button>
+              </div>
+              <input type="hidden" id="editingEmpId" value="" />
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input type="text" id="newEmpName" placeholder="Nombre completo" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <input type="text" id="newEmpDni" placeholder="DNI / Código" maxlength="10" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl px-3 py-2 text-xs font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <input type="text" id="newEmpPin" placeholder="PIN 4 dígitos (Ej. 4444)" maxlength="4" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl px-3 py-2 text-xs font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 items-center">
+                <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-1.5 flex items-center justify-between">
+                  <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Entrada:</span>
+                  <input type="time" id="newEmpEntry" value="08:00" class="bg-transparent text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none" />
+                </div>
+                <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-1.5 flex items-center justify-between">
+                  <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Salida:</span>
+                  <input type="time" id="newEmpExit" value="17:00" class="bg-transparent text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none" />
+                </div>
+                <button id="saveEmpBtn" onclick="saveEmployeeForm()" class="col-span-2 sm:col-span-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer">
+                  Guardar Personal
+                </button>
+              </div>
+            </div>
+
+            <!-- Lista de Personal Registrado -->
+            <div id="adminEmployeesManageList" class="space-y-2.5">
+              <!-- Generado por JS -->
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA (5 cols): QUINCENA, RED OFICINA 2.4G Y RESPALDO -->
+          <div class="lg:col-span-5 space-y-5">
+
+            <!-- Control de Reinicio Quincenal -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                  <i data-lucide="calendar-sync" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">Ciclo Quincenal Automático</h4>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Días 1-15 y 16-fin de mes</p>
+                </div>
+              </div>
+
+              <div class="bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 rounded-2xl p-3.5 text-xs text-indigo-950 dark:text-indigo-100 space-y-1.5">
+                <p><strong>Quincena Activa:</strong> <span id="settingsActiveQuincena"></span></p>
+                <p class="text-[11px] text-indigo-800 dark:text-indigo-200/80">
+                  Al cambiar de quincena, todos los contadores de incidencias y castigos de desayuno vuelven a <strong>0</strong> automáticamente, conservando intacto todo el historial para reportes mensuales.
+                </p>
+              </div>
+
+              <button onclick="resetQuincenaNow()" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span>Cerrar Quincena Ahora (Reiniciar Contadores a 0)</span>
+              </button>
+            </div>
+
+            <!-- Configuración Red Wi-Fi "OFICINA 2.4G" -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                  <i data-lucide="router" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">Seguridad Red "OFICINA 2.4G"</h4>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Validación por IP pública de la oficina</p>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700/80 space-y-2.5 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-600 dark:text-slate-300">IP Pública detectada hoy:</span>
+                  <div class="flex items-center gap-1.5">
+                    <span id="adminDetectedIpText" class="font-mono font-bold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700">Detectando...</span>
+                    <button onclick="detectOfficePublicIp(true)" title="Actualizar IP" class="p-1 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                      <i data-lucide="refresh-cw" class="w-3 h-3 text-slate-600 dark:text-slate-300"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">IP Oficial vinculada a OFICINA 2.4G:</label>
+                  <div class="flex gap-2">
+                    <input type="text" id="adminAuthorizedIpInput" onchange="saveAdminNetworkAndPin(true)" placeholder="Ej. 190.236.12.88" class="flex-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <button onclick="bindCurrentIpToOffice()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-black dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-[11px] font-bold shrink-0 cursor-pointer">
+                      Vincular IP actual
+                    </button>
+                  </div>
+                </div>
+
+                <label class="flex items-center gap-2 pt-1 cursor-pointer">
+                  <input type="checkbox" id="adminEnforceIpCheckbox" onchange="saveAdminNetworkAndPin()" class="w-4 h-4 text-blue-600 rounded border-slate-300 dark:border-slate-600 dark:bg-slate-900" />
+                  <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Exigir coincidencia con esta IP real (monitoreo cada 5s)</span>
+                </label>
+
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="adminRequireDynamicCodeCheckbox" onchange="saveAdminNetworkAndPin()" class="w-4 h-4 text-indigo-600 rounded border-slate-300 dark:border-slate-600 dark:bg-slate-900" />
+                  <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Exigir Código Dinámico de Recepción (cambia cada 15s)</span>
+                </label>
+
+                <p class="text-[10px] text-slate-400 dark:text-slate-500 leading-snug">
+                  Nota: por seguridad del navegador, las páginas web no leen directamente el nombre SSID; vincular la IP del router de <strong>OFICINA 2.4G</strong> permite bloquear marcaciones externas.
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">PIN de Administrador:</label>
+                <div class="flex gap-2">
+                  <input type="text" id="adminNewPinInput" maxlength="6" value="1234" class="flex-1 bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl px-3 py-2 text-xs font-mono font-bold" />
+                  <button onclick="saveAdminNetworkAndPin()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">
+                    Guardar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Respaldo y Restauración de Datos -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Persistencia y Respaldo de Datos</h4>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="downloadJsonBackup()" class="flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                  <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                  <span>Exportar JSON</span>
+                </button>
+                <label class="flex-1 py-2 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 text-blue-800 dark:text-sky-300 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>Importar JSON</span>
+                  <input type="file" id="importJsonInput" accept="application/json" onchange="importJsonBackup(event)" class="hidden" />
+                </label>
+                <button onclick="clearAllAttendanceRecords()" class="w-full py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>Borrar Todas las Asistencias (Dejar en 0)</span>
+                </button>
+                <button onclick="resetAllDemoData()" class="w-full py-2 px-3 rounded-xl bg-red-50 hover:bg-red-100 dark:bg-red-950/50 dark:hover:bg-red-900/60 text-red-700 dark:text-red-300 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                  <span>Restaurar Sistema en Blanco</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Notificación Toast Flotante -->
+  <div id="toastBox" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-4 transition-all duration-300">
+    <div class="bg-slate-900 dark:bg-slate-800 text-white px-4 py-2.5 rounded-full shadow-2xl border border-slate-700 dark:border-slate-600 text-xs font-bold flex items-center gap-2">
+      <i data-lucide="info" class="w-4 h-4 text-sky-400"></i>
+      <span id="toastText">Mensaje</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. MODO OSCURO / CLARO CON PERSISTENCIA
+    // =========================================================================
+    const THEME_STORAGE_KEY = 'asistencia_oficina_24g_theme';
+
+    function applyThemeMode(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      const iconEl = document.getElementById('themeToggleIcon');
+      if (iconEl) {
+        iconEl.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+        lucide.createIcons();
+      }
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+      } catch (e) {
+        console.error('Error guardando tema:', e);
+      }
+    }
+
+    function toggleThemeMode() {
+      const currentlyDark = document.documentElement.classList.contains('dark');
+      applyThemeMode(currentlyDark ? 'light' : 'dark');
+    }
+
+    (function initSavedTheme() {
+      let savedTheme = 'light';
+      try {
+        const stored = localStorage.getItem(THEME_STORAGE_KEY);
+        if (stored === 'dark' || stored === 'light') {
+          savedTheme = stored;
+        }
+      } catch (e) {
+        savedTheme = 'light';
+      }
+      document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+    })();
+
+    // =========================================================================
+    // 1. PERSISTENCIA DE DATOS (localStorage + Respaldo estructurado)
+    // =========================================================================
+    const STORAGE_KEY = 'asistencia_oficina_24g_v2';
+
+    function getQuincenaInfo(dateObj = new Date()) {
+      const year = dateObj.getFullYear();
+      const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const day = dateObj.getDate();
+      const lastDay = new Date(year, dateObj.getMonth() + 1, 0).getDate();
+
+      if (day <= 15) {
+        return {
+          key: `${year}-${month}-Q1`,
+          label: `Quincena 1 (01 al 15/${month}/${year})`,
+          shortLabel: `Quincena 1 (01 - 15)`,
+          startDate: `${year}-${month}-01`,
+          endDate: `${year}-${month}-15`
+        };
+      } else {
+        return {
+          key: `${year}-${month}-Q2`,
+          label: `Quincena 2 (16 al ${lastDay}/${month}/${year})`,
+          shortLabel: `Quincena 2 (16 - ${lastDay})`,
+          startDate: `${year}-${month}-16`,
+          endDate: `${year}-${month}-${String(lastDay).padStart(2, '0')}`
+        };
+      }
+    }
+
+    function formatISO(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildInitialSeedData() {
+      const today = new Date();
+      const qInfo = getQuincenaInfo(today);
+
+      const baseDay = today.getDate() <= 15 ? 1 : 16;
+      const y = today.getFullYear();
+      const m = String(today.getMonth() + 1).padStart(2, '0');
+      const d1 = `${y}-${m}-${String(baseDay).padStart(2, '0')}`;
+      const d2 = `${y}-${m}-${String(Math.min(baseDay + 1, today.getDate())).padStart(2, '0')}`;
+      const d3 = `${y}-${m}-${String(Math.min(baseDay + 2, today.getDate())).padStart(2, '0')}`;
+
+      return {
+        settings: {
+          networkName: 'OFICINA 2.4G',
+          toleranceMinutes: 5,
+          maxIncidents: 3,
+          adminPin: '1234',
+          authorizedIp: '',
+          enforceRealIp: false,
+          requireDynamicCode: false,
+          dynamicSecret: 'OF24G-' + Math.random().toString(36).slice(2, 10).toUpperCase(),
+          activeQuincenaKey: qInfo.key,
+          manualResetOffsetIds: []
+        },
+        securityLogs: [],
+        workers: [
+          { id: 'emp1', name: 'María Gómez', dni: '74102938', pin: '1111', entryTime: '08:00', exitTime: '17:00' },
+          { id: 'emp2', name: 'Luis Torres', dni: '71928374', pin: '2222', entryTime: '08:00', exitTime: '17:00' },
+          { id: 'emp3', name: 'Juan Pérez', dni: '72849102', pin: '3333', entryTime: '08:00', exitTime: '17:00' },
+          { id: 'emp4', name: 'Carlos Ruiz', dni: '45918273', pin: '4444', entryTime: '08:00', exitTime: '17:00' }
+        ],
+        records: []
+      };
+    }
+
+    let state = loadAppState();
+    let authenticatedWorkerId = null;
+    let isAdminAuthenticated = false;
+    let detectedPublicIp = null;
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const currentQ = getQuincenaInfo(new Date()).key;
+          if (parsed.settings && parsed.settings.activeQuincenaKey !== currentQ) {
+            parsed.settings.activeQuincenaKey = currentQ;
+            parsed.settings.manualResetOffsetIds = [];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          }
+          return parsed;
+        }
+      } catch (e) {
+        console.error('Error cargando datos:', e);
+      }
+      const initial = buildInitialSeedData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+      return initial;
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Error guardando datos:', e);
+      }
+    }
+
+    // =========================================================================
+    // 2. BLINDAJE EN TIEMPO REAL: RED WI-FI, HORA VERIFICADA Y TOKEN 15s
+    // =========================================================================
+    let networkTimeOffsetMs = 0;
+    let isTimeVerifiedFromNetwork = false;
+    let isPunchInProgress = false;
+
+    function getTrustedNow() {
+      return new Date(Date.now() + networkTimeOffsetMs);
+    }
+
+    function syncTrustedTimeFromHeader(response) {
+      try {
+        const serverDateStr = response.headers.get('Date');
+        if (serverDateStr) {
+          const serverMs = new Date(serverDateStr).getTime();
+          if (!Number.isNaN(serverMs)) {
+            networkTimeOffsetMs = serverMs - Date.now();
+            isTimeVerifiedFromNetwork = true;
+            updateTimeSyncBadge();
+          }
+        }
+      } catch (e) {
+        // Fallback silencioso
+      }
+    }
+
+    function updateTimeSyncBadge() {
+      const pill = document.getElementById('timeSyncPill');
+      if (!pill) return;
+      if (isTimeVerifiedFromNetwork) {
+        pill.className = 'px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider bg-sky-500/20 text-sky-200 border border-sky-400/40 flex items-center gap-1';
+        pill.innerHTML = '<i data-lucide="shield-check" class="w-3 h-3"></i><span>Hora Oficial Red</span>';
+      } else {
+        pill.className = 'px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-200 border border-amber-400/40 flex items-center gap-1';
+        pill.innerHTML = '<i data-lucide="clock" class="w-3 h-3"></i><span>Hora Dispositivo</span>';
+      }
+    }
+
+    function computeDynamicOfficeToken(windowIndex) {
+      const secret = state.settings.dynamicSecret || 'OF24G-DEFAULT';
+      const raw = `${secret}::${windowIndex}`;
+      let hash = 2166136261;
+      for (let i = 0; i < raw.length; i++) {
+        hash ^= raw.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const positive = (hash >>> 0) % 1000000;
+      return String(positive).padStart(6, '0');
+    }
+
+    function getCurrentDynamicTokenInfo() {
+      const nowMs = getTrustedNow().getTime();
+      const stepMs = 15000;
+      const currentWindow = Math.floor(nowMs / stepMs);
+      const elapsedInWindow = nowMs % stepMs;
+      const remainingSec = Math.max(1, Math.ceil((stepMs - elapsedInWindow) / 1000));
+      return {
+        currentCode: computeDynamicOfficeToken(currentWindow),
+        prevCode: computeDynamicOfficeToken(currentWindow - 1),
+        remainingSec,
+        progressPct: Math.max(0, Math.min(100, Math.round(((stepMs - elapsedInWindow) / stepMs) * 100)))
+      };
+    }
+
+    function recordSecurityBlockAttempt(workerName, reason) {
+      if (!Array.isArray(state.securityLogs)) state.securityLogs = [];
+      const now = getTrustedNow();
+      state.securityLogs.unshift({
+        id: 'sec_' + Date.now(),
+        time: `${formatISO(now)} ${to12h(to24h(now))}`,
+        workerName: workerName || 'Desconocido',
+        reason,
+        ip: detectedPublicIp || 'Sin IP'
+      });
+      state.securityLogs = state.securityLogs.slice(0, 30);
+      persistState();
+      if (isAdminAuthenticated) renderSecurityLogs();
+    }
+
+    function clearSecurityLogs() {
+      state.securityLogs = [];
+      persistState();
+      renderSecurityLogs();
+      showToast('Registro de seguridad limpiado');
+    }
+
+    function renderSecurityLogs() {
+      const container = document.getElementById('adminSecurityLogsList');
+      if (!container) return;
+      const logs = state.securityLogs || [];
+      if (logs.length === 0) {
+        container.innerHTML = `<p class="text-slate-400 dark:text-slate-500 py-3 text-center">Sin intentos sospechosos o bloqueados registrados.</p>`;
+        return;
+      }
+      container.innerHTML = logs.map(item => `
+        <div class="p-2.5 rounded-xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 flex items-start justify-between gap-2">
+          <div>
+            <p class="font-extrabold text-rose-900 dark:text-rose-200">${escapeHtml(item.workerName)} • <span class="font-mono text-[10px]">${escapeHtml(item.ip)}</span></p>
+            <p class="text-[11px] text-rose-700 dark:text-rose-300">${escapeHtml(item.reason)}</p>
+          </div>
+          <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 shrink-0">${escapeHtml(item.time)}</span>
+        </div>
+      `).join('');
+    }
+
+    let isNetworkInitialCheckDone = false;
+
+    async function fetchPublicIpFromProviders() {
+      const providers = [
+        { url: `https://api.ipify.org?format=json&_t=${Date.now()}`, parse: d => d.ip },
+        { url: `https://api64.ipify.org?format=json&_t=${Date.now()}`, parse: d => d.ip },
+        { url: `https://ipwho.is/?_t=${Date.now()}`, parse: d => d.ip }
+      ];
+      for (const p of providers) {
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 3500);
+          const res = await fetch(p.url, { cache: 'no-store', signal: controller.signal });
+          clearTimeout(timeoutId);
+          if (!res.ok) continue;
+          syncTrustedTimeFromHeader(res);
+          const data = await res.json();
+          const ip = p.parse(data);
+          if (ip && typeof ip === 'string') return ip.trim();
+        } catch (e) {
+          // Intentar siguiente proveedor
+        }
+      }
+      return null;
+    }
+
+    async function detectOfficePublicIp(showFeedback = false, invalidateFirst = false) {
+      const ipSpan = document.getElementById('adminDetectedIpText');
+      if (invalidateFirst) {
+        detectedPublicIp = null;
+        isNetworkInitialCheckDone = false;
+        updateNetworkUI();
+      }
+      if (ipSpan && showFeedback) ipSpan.textContent = 'Detectando...';
+      if (!navigator.onLine) {
+        detectedPublicIp = null;
+        isNetworkInitialCheckDone = true;
+        if (ipSpan) ipSpan.textContent = 'Sin internet';
+        updateNetworkUI();
+        return false;
+      }
+      const freshIp = await fetchPublicIpFromProviders();
+      isNetworkInitialCheckDone = true;
+      if (freshIp) {
+        detectedPublicIp = freshIp;
+        if (ipSpan) ipSpan.textContent = detectedPublicIp;
+        updateNetworkUI();
+        if (showFeedback) showToast(`IP actual verificada: ${detectedPublicIp}`);
+        return true;
+      } else {
+        detectedPublicIp = null;
+        if (ipSpan) ipSpan.textContent = 'No disponible';
+        updateNetworkUI();
+        if (showFeedback) showToast('No se pudo verificar la IP pública');
+        return false;
+      }
+    }
+
+    function isConnectedToOfficeWifi() {
+      if (!navigator.onLine) return false;
+      if (state.settings.enforceRealIp && state.settings.authorizedIp.trim() !== '') {
+        return Boolean(detectedPublicIp) && detectedPublicIp === state.settings.authorizedIp.trim();
+      }
+      return true;
+    }
+
+    function updateNetworkUI() {
+      const connected = isConnectedToOfficeWifi();
+      const banner = document.getElementById('networkBanner');
+      const icon = document.getElementById('networkBannerIcon');
+      const title = document.getElementById('networkBannerTitle');
+      const sub = document.getElementById('networkBannerSub');
+      const pill = document.getElementById('networkBannerPill');
+      const lockNotice = document.getElementById('workerWifiLockNotice');
+      const punchBtns = document.querySelectorAll('.punch-btn');
+      const dynBox = document.getElementById('workerDynamicCodeBox');
+
+      if (dynBox) {
+        if (state.settings.requireDynamicCode) {
+          dynBox.classList.remove('hidden');
+        } else {
+          dynBox.classList.add('hidden');
+        }
+      }
+
+      if (connected) {
+        banner.className = 'rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 transition-all bg-emerald-500/15 border border-emerald-400/50';
+        icon.className = 'w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow';
+        icon.innerHTML = '<i data-lucide="wifi" class="w-5 h-5"></i>';
+        title.className = 'text-sm font-extrabold text-emerald-300';
+        title.textContent = 'Conectado a OFICINA 2.4G';
+        sub.className = 'text-xs text-emerald-100/85';
+        sub.textContent = state.settings.enforceRealIp
+          ? `IP Oficial Verificada en vivo (${detectedPublicIp}) • Monitoreo cada 5s activo`
+          : 'Red empresarial verificada • Marcación de Entrada y Salida habilitada';
+        pill.className = 'px-3 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500 text-slate-950';
+        pill.textContent = 'RED AUTORIZADA';
+
+        if (lockNotice) lockNotice.classList.add('hidden');
+        if (!isPunchInProgress) {
+          punchBtns.forEach(b => {
+            b.disabled = false;
+            b.classList.remove('opacity-40', 'opacity-60', 'cursor-not-allowed', 'pointer-events-none');
+          });
+        }
+      } else {
+        banner.className = 'rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 transition-all bg-red-500/20 border border-red-400/60';
+        icon.className = 'w-9 h-9 rounded-xl bg-red-500 text-white flex items-center justify-center shrink-0 shadow';
+        icon.innerHTML = '<i data-lucide="wifi-off" class="w-5 h-5"></i>';
+        title.className = 'text-sm font-extrabold text-red-300';
+        title.textContent = 'Sin conexión a OFICINA 2.4G - Marcación bloqueada';
+        sub.className = 'text-xs text-red-100/85';
+        sub.textContent = !navigator.onLine
+          ? 'Dispositivo sin conexión a internet • Reconéctate a OFICINA 2.4G'
+          : state.settings.enforceRealIp
+            ? `IP actual (${detectedPublicIp || 'No detectada'}) distinta a la IP autorizada (${state.settings.authorizedIp || 'Sin configurar'})`
+            : 'Debes conectarte al Wi-Fi OFICINA 2.4G de la empresa para registrar entrada o salida';
+        pill.className = 'px-3 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-red-500 text-white';
+        pill.textContent = 'BLOQUEADO';
+
+        if (lockNotice) lockNotice.classList.remove('hidden');
+        punchBtns.forEach(b => {
+          b.disabled = true;
+          b.classList.add('opacity-40', 'cursor-not-allowed', 'pointer-events-none');
+        });
+      }
+      updateTimeSyncBadge();
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 3. RELOJ EN TIEMPO REAL Y REGLAS EXACTAS DE NEGOCIO
+    // =========================================================================
+    function to24h(d) {
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function to12h(time24) {
+      if (!time24) return '--:--';
+      const [hStr, mStr] = time24.split(':');
+      let h = parseInt(hStr, 10);
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${String(h).padStart(2, '0')}:${mStr} ${ampm}`;
+    }
+
+    function getSpanishDayName(isoDate) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      return days[dateObj.getDay()];
+    }
+
+    function getActiveQuincenaRecordsForWorker(workerId) {
+      const activeQ = state.settings.activeQuincenaKey;
+      const archivedIds = new Set(state.settings.manualResetOffsetIds || []);
+      return state.records
+        .filter(r => r.workerId === workerId && r.quincenaKey === activeQ && !archivedIds.has(r.id))
+        .sort((a, b) => a.date.localeCompare(b.date));
+    }
+
+    function getWorkerQuincenaIncidentCount(workerId) {
+      return getActiveQuincenaRecordsForWorker(workerId).filter(r => r.countsIncident).length;
+    }
+
+    function updateWorkerLiveClock() {
+      const d = getTrustedNow();
+
+      // Actualizar token dinámico de recepción en Admin si está abierto
+      const tokenInfo = getCurrentDynamicTokenInfo();
+      const adminCodeEl = document.getElementById('adminDynamicCodeDisplay');
+      const adminTimerEl = document.getElementById('adminDynamicCodeTimerBadge');
+      const adminBarEl = document.getElementById('adminDynamicCodeBar');
+      if (adminCodeEl) adminCodeEl.textContent = tokenInfo.currentCode;
+      if (adminTimerEl) adminTimerEl.textContent = `${tokenInfo.remainingSec}s`;
+      if (adminBarEl) adminBarEl.style.width = `${tokenInfo.progressPct}%`;
+      const h24 = d.getHours();
+      const min = String(d.getMinutes()).padStart(2, '0');
+      const sec = String(d.getSeconds()).padStart(2, '0');
+      const ampm = h24 >= 12 ? 'PM' : 'AM';
+      const h12 = String(h24 % 12 || 12).padStart(2, '0');
+
+      const timeEl = document.getElementById('workerClockTime');
+      const ampmEl = document.getElementById('workerClockAmPm');
+      const dateEl = document.getElementById('workerClockDate');
+      if (timeEl) timeEl.textContent = `${h12}:${min}:${sec}`;
+      if (ampmEl) ampmEl.textContent = ampm;
+      if (dateEl) {
+        const formattedDate = d.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        dateEl.textContent = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+      }
+
+      if (!authenticatedWorkerId) return;
+      const worker = state.workers.find(w => w.id === authenticatedWorkerId);
+      if (!worker) return;
+
+      const evalBadge = document.getElementById('workerLiveEvaluationBadge');
+      const [inH, inM] = worker.entryTime.split(':').map(Number);
+      const diff = (h24 * 60 + d.getMinutes()) - (inH * 60 + inM);
+      const tol = state.settings.toleranceMinutes || 5;
+      const maxInc = state.settings.maxIncidents || 3;
+      const currentIncidents = getWorkerQuincenaIncidentCount(worker.id);
+
+      if (diff <= 0) {
+        evalBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 mt-1';
+        evalBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Llegada puntual • Con derecho a desayuno</span>`;
+      } else if (diff <= tol) {
+        const willBePunished = (currentIncidents + 1) >= maxInc;
+        if (willBePunished) {
+          evalBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 mt-1';
+          evalBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span><span>En tolerancia (+${diff}m), pero será incidencia ${currentIncidents + 1}/${maxInc}: SIN DESAYUNO</span>`;
+        } else {
+          evalBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 mt-1';
+          evalBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Dentro de tolerancia (+${diff}m) • Suma incidencia (${currentIncidents + 1}/${maxInc}) • Con desayuno</span>`;
+        }
+      } else {
+        evalBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 mt-1';
+        evalBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span><span>Tardanza fuera de tolerancia (+${diff}m) • Suma incidencia y SIN DESAYUNO</span>`;
+      }
+    }
+
+    // =========================================================================
+    // REGLA DE MARCACIÓN DE ENTRADA Y SALIDA
+    // =========================================================================
+    async function handlePunch(type) {
+      if (isPunchInProgress) return;
+      const worker = state.workers.find(w => w.id === authenticatedWorkerId);
+      if (!worker) return;
+
+      isPunchInProgress = true;
+      const punchBtns = document.querySelectorAll('.punch-btn');
+      punchBtns.forEach(b => {
+        b.disabled = true;
+        b.classList.add('opacity-60');
+      });
+
+      try {
+        // 1. Revalidación obligatoria en vivo justo al momento de hacer clic (bloquea bypass por F12/caché)
+        await detectOfficePublicIp(false);
+
+        if (!isConnectedToOfficeWifi()) {
+          recordSecurityBlockAttempt(worker.name, `Intentó marcar ${type === 'entry' ? 'ENTRADA' : 'SALIDA'} fuera de la red OFICINA 2.4G`);
+          showToast('Bloqueado: No estás conectado a OFICINA 2.4G');
+          return;
+        }
+
+        // 2. Validar código dinámico rotativo de recepción si está activado por el administrador
+        if (state.settings.requireDynamicCode) {
+          const enteredCode = (document.getElementById('workerDynamicCodeInput')?.value || '').trim();
+          const tokenInfo = getCurrentDynamicTokenInfo();
+          if (enteredCode !== tokenInfo.currentCode && enteredCode !== tokenInfo.prevCode) {
+            recordSecurityBlockAttempt(worker.name, `Código dinámico de recepción inválido o vencido al marcar ${type === 'entry' ? 'ENTRADA' : 'SALIDA'}`);
+            showToast('Código dinámico incorrecto o vencido. Mira la pantalla de oficina.');
+            return;
+          }
+          const codeInput = document.getElementById('workerDynamicCodeInput');
+          if (codeInput) codeInput.value = '';
+        }
+
+        const now = getTrustedNow();
+      const time24 = to24h(now);
+      const todayISO = formatISO(now);
+      const activeQ = state.settings.activeQuincenaKey;
+      const archivedIds = new Set(state.settings.manualResetOffsetIds || []);
+      const tol = state.settings.toleranceMinutes || 5;
+      const maxInc = state.settings.maxIncidents || 3;
+
+      let todayRec = state.records.find(r =>
+        r.workerId === worker.id &&
+        r.date === todayISO &&
+        r.quincenaKey === activeQ &&
+        !archivedIds.has(r.id)
+      );
+
+      const fbBox = document.getElementById('punchFeedbackBox');
+      const fbIcon = document.getElementById('punchFeedbackIcon');
+      const fbTitle = document.getElementById('punchFeedbackTitle');
+      const fbDesc = document.getElementById('punchFeedbackDesc');
+
+      if (type === 'entry') {
+        const [inH, inM] = worker.entryTime.split(':').map(Number);
+        const diffMin = (now.getHours() * 60 + now.getMinutes()) - (inH * 60 + inM);
+        const lateMinutes = Math.max(0, diffMin);
+
+        const prevIncidents = state.records.filter(r =>
+          r.workerId === worker.id &&
+          r.quincenaKey === activeQ &&
+          !archivedIds.has(r.id) &&
+          r.date !== todayISO &&
+          r.countsIncident
+        ).length;
+
+        let entryType = 'punctual';
+        let countsIncident = false;
+        let breakfastGranted = true;
+        let newTotalIncidents = prevIncidents;
+
+        if (lateMinutes === 0) {
+          entryType = 'punctual';
+          countsIncident = false;
+          breakfastGranted = true;
+        } else if (lateMinutes <= tol) {
+          entryType = 'tolerance';
+          countsIncident = true;
+          newTotalIncidents = prevIncidents + 1;
+          breakfastGranted = newTotalIncidents < maxInc;
+        } else {
+          entryType = 'late';
+          countsIncident = true;
+          newTotalIncidents = prevIncidents + 1;
+          breakfastGranted = false;
+        }
+
+        if (!todayRec) {
+          todayRec = {
+            id: 'rec_' + Date.now(),
+            workerId: worker.id,
+            quincenaKey: activeQ,
+            date: todayISO,
+            entry: time24,
+            lateMinutes,
+            entryType,
+            countsIncident,
+            breakfastGranted,
+            exit: null,
+            exitType: null
+          };
+          state.records.push(todayRec);
+        } else {
+          todayRec.entry = time24;
+          todayRec.lateMinutes = lateMinutes;
+          todayRec.entryType = entryType;
+          todayRec.countsIncident = countsIncident;
+          todayRec.breakfastGranted = breakfastGranted;
+        }
+
+        persistState();
+
+        fbBox.classList.remove('hidden');
+        if (entryType === 'punctual') {
+          fbBox.className = 'rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-950 transition-all';
+          fbIcon.innerHTML = '<i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-600"></i>';
+          fbTitle.textContent = `Entrada Puntual (${to12h(time24)}) • Con Desayuno`;
+          fbDesc.textContent = `Llegaste antes o exactamente a tu hora (${to12h(worker.entryTime)}). No sumas incidencias y tienes tu desayuno asegurado.`;
+        } else if (entryType === 'tolerance') {
+          if (newTotalIncidents < maxInc) {
+            const limitWarn = newTotalIncidents === maxInc - 1 ? ' ¡Cuidado, estás a 1 incidencia del límite!' : '';
+            fbBox.className = 'rounded-2xl p-4 border bg-amber-50 border-amber-300 text-amber-950 transition-all';
+            fbIcon.innerHTML = '<i data-lucide="alert-triangle" class="w-6 h-6 text-amber-600"></i>';
+            fbTitle.textContent = `Llegada en Tolerancia (+${lateMinutes} min) • Incidencia ${newTotalIncidents}/${maxInc}`;
+            fbDesc.textContent = `Llegaste dentro de los ${tol} min de tolerancia: SÍ recibes desayuno hoy, pero sumas ${newTotalIncidents} de ${maxInc} incidencias esta quincena.${limitWarn}`;
+          } else {
+            fbBox.className = 'rounded-2xl p-4 border bg-red-50 border-red-300 text-red-950 transition-all';
+            fbIcon.innerHTML = '<i data-lucide="ban" class="w-6 h-6 text-red-600"></i>';
+            fbTitle.textContent = `Incidencia ${newTotalIncidents}/${maxInc} • CASTIGADO SIN DESAYUNO`;
+            fbDesc.textContent = `Aunque llegaste dentro de los ${tol} min de tolerancia (+${lateMinutes} min), alcanzaste ${newTotalIncidents}/${maxInc} incidencias en la quincena. Pierdes el derecho a desayuno.`;
+          }
+        } else {
+          const extraMsg = newTotalIncidents >= maxInc
+            ? `Además alcanzaste ${newTotalIncidents}/${maxInc} incidencias: quedas castigado sin desayuno por el resto de la quincena incluso si llegas dentro de los ${tol} min.`
+            : newTotalIncidents === maxInc - 1
+              ? `Llevas ${newTotalIncidents}/${maxInc} incidencias: ¡estás a 1 incidencia de quedar castigado toda la quincena!`
+              : `Llevas ${newTotalIncidents}/${maxInc} incidencias en la quincena.`;
+          fbBox.className = 'rounded-2xl p-4 border bg-red-50 border-red-300 text-red-950 transition-all';
+          fbIcon.innerHTML = '<i data-lucide="clock-alert" class="w-6 h-6 text-red-600"></i>';
+          fbTitle.textContent = `Tardanza +${lateMinutes} min (${to12h(time24)}) • SIN DESAYUNO`;
+          fbDesc.textContent = `Superaste los ${tol} min de tolerancia: no recibes desayuno hoy y sumas +1 incidencia. ${extraMsg}`;
+        }
+
+      } else if (type === 'exit') {
+        const [outH, outM] = worker.exitTime.split(':').map(Number);
+        const currentTotal = now.getHours() * 60 + now.getMinutes();
+        const scheduledOutTotal = outH * 60 + outM;
+
+        const exitType = currentTotal < scheduledOutTotal ? 'early' : 'normal';
+
+        if (!todayRec) {
+          todayRec = {
+            id: 'rec_' + Date.now(),
+            workerId: worker.id,
+            quincenaKey: activeQ,
+            date: todayISO,
+            entry: null,
+            lateMinutes: 0,
+            entryType: 'punctual',
+            countsIncident: false,
+            breakfastGranted: true,
+            exit: time24,
+            exitType: exitType
+          };
+          state.records.push(todayRec);
+        } else {
+          todayRec.exit = time24;
+          todayRec.exitType = exitType;
+        }
+
+        persistState();
+
+        fbBox.classList.remove('hidden');
+        if (exitType === 'early') {
+          fbBox.className = 'rounded-2xl p-4 border bg-amber-50 border-amber-300 text-amber-950 transition-all';
+          fbIcon.innerHTML = '<i data-lucide="log-out" class="w-6 h-6 text-amber-600"></i>';
+          fbTitle.textContent = `Salida Temprana Registrada (${to12h(time24)})`;
+          fbDesc.textContent = `Tu salida programada es a las ${to12h(worker.exitTime)}. El registro quedó guardado como Salida Temprana.`;
+        } else {
+          fbBox.className = 'rounded-2xl p-4 border bg-blue-50 border-blue-200 text-blue-950 transition-all';
+          fbIcon.innerHTML = '<i data-lucide="check-circle-2" class="w-6 h-6 text-blue-600"></i>';
+          fbTitle.textContent = `Salida Registrada (${to12h(time24)})`;
+          fbDesc.textContent = `Jornada finalizada correctamente respecto a tu horario de salida (${to12h(worker.exitTime)}).`;
+        }
+      }
+
+        renderWorkerDashboard();
+        if (isAdminAuthenticated) renderAdminDashboard();
+        lucide.createIcons();
+      } finally {
+        setTimeout(() => {
+          isPunchInProgress = false;
+          updateNetworkUI();
+        }, 600);
+      }
+    }
+
+    // =========================================================================
+    // 4. LOGIN Y RENDERIZADO DE VISTA DEL TRABAJADOR (PRIVACIDAD INDIVIDUAL)
+    // =========================================================================
+    function populateWorkerLoginSelect(filterDni = '') {
+      const select = document.getElementById('workerLoginSelect');
+      const clean = filterDni.trim();
+      const filtered = clean
+        ? state.workers.filter(w => w.dni.includes(clean) || w.name.toLowerCase().includes(clean.toLowerCase()))
+        : state.workers;
+
+      const listToShow = filtered.length > 0 ? filtered : state.workers;
+      select.innerHTML = listToShow.map(w => `
+        <option value="${escapeHtml(w.id)}">${escapeHtml(w.name)} (DNI: ${escapeHtml(w.dni)})</option>
+      `).join('');
+    }
+
+    function filterWorkerLoginByDni(val) {
+      populateWorkerLoginSelect(val);
+    }
+
+    function loginWorker() {
+      const workerId = document.getElementById('workerLoginSelect').value;
+      const enteredPin = document.getElementById('workerLoginPinInput').value.trim();
+      const worker = state.workers.find(w => w.id === workerId);
+      if (!worker) return;
+
+      if (enteredPin !== worker.pin) {
+        showToast('PIN personal incorrecto');
+        return;
+      }
+
+      authenticatedWorkerId = worker.id;
+      document.getElementById('workerLoginPinInput').value = '';
+      document.getElementById('punchFeedbackBox').classList.add('hidden');
+      document.getElementById('workerLoginView').classList.add('hidden');
+      document.getElementById('workerDashboardView').classList.remove('hidden');
+
+      renderWorkerDashboard();
+      updateWorkerLiveClock();
+      detectOfficePublicIp(false, state.settings.enforceRealIp);
+    }
+
+    function logoutWorker() {
+      authenticatedWorkerId = null;
+      document.getElementById('workerDashboardView').classList.add('hidden');
+      document.getElementById('workerLoginView').classList.remove('hidden');
+      populateWorkerLoginSelect();
+    }
+
+    function renderWorkerDashboard() {
+      const worker = state.workers.find(w => w.id === authenticatedWorkerId);
+      if (!worker) return;
+
+      const qInfo = getQuincenaInfo(new Date());
+      document.getElementById('quincenaHeaderBadge').textContent = qInfo.shortLabel;
+      document.getElementById('workerQuincenaLabel').textContent = qInfo.shortLabel;
+
+      const initials = worker.name.split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase() || 'TR';
+      document.getElementById('workerAvatarInitials').textContent = initials;
+      document.getElementById('activeWorkerName').textContent = worker.name;
+      document.getElementById('activeWorkerDni').textContent = `DNI: ${worker.dni}`;
+      document.getElementById('activeWorkerSchedule').innerHTML = `
+        Horario asignado: <strong>${to12h(worker.entryTime)}</strong> a <strong>${to12h(worker.exitTime)}</strong> • Tolerancia: <strong>${state.settings.toleranceMinutes || 5} min</strong>
+      `;
+
+      const qRecords = getActiveQuincenaRecordsForWorker(worker.id);
+      const todayISO = formatISO(new Date());
+      const todayRec = qRecords.find(r => r.date === todayISO);
+
+      document.getElementById('todayEntryBadge').textContent = todayRec?.entry ? to12h(todayRec.entry) : 'Pendiente';
+      document.getElementById('todayExitBadge').textContent = todayRec?.exit ? to12h(todayRec.exit) : 'Pendiente';
+
+      const incidentsCount = qRecords.filter(r => r.countsIncident).length;
+      const punctualCount = qRecords.filter(r => r.entryType === 'punctual' && r.entry).length;
+      const toleranceCount = qRecords.filter(r => r.entryType === 'tolerance').length;
+      const lateCount = qRecords.filter(r => r.entryType === 'late').length;
+
+      document.getElementById('statWorkerPunctual').textContent = punctualCount;
+      document.getElementById('statWorkerTolerance').textContent = toleranceCount;
+      document.getElementById('statWorkerLate').textContent = lateCount;
+
+      const maxInc = state.settings.maxIncidents || 3;
+      document.getElementById('workerIncidentFraction').textContent = `${incidentsCount} / ${maxInc}`;
+      const pct = Math.min(100, Math.round((incidentsCount / maxInc) * 100));
+      const bar = document.getElementById('workerIncidentBar');
+      bar.style.width = `${pct}%`;
+
+      const bfCard = document.getElementById('workerBreakfastStatusCard');
+      const bfIcon = document.getElementById('workerBreakfastIcon');
+      const bfTitle = document.getElementById('workerBreakfastTitle');
+      const bfSub = document.getElementById('workerBreakfastSub');
+
+      const alertBanner = document.getElementById('workerAlertBanner');
+      const alertIcon = document.getElementById('workerAlertIconBox');
+      const alertTitle = document.getElementById('workerAlertTitle');
+      const alertMsg = document.getElementById('workerAlertMessage');
+
+      if (incidentsCount >= maxInc) {
+        bar.className = 'h-full rounded-full transition-all duration-500 bg-red-600';
+
+        bfCard.className = 'rounded-2xl p-4 border bg-red-50 border-red-300 flex items-start gap-3';
+        bfIcon.className = 'w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0';
+        bfIcon.innerHTML = '<i data-lucide="ban" class="w-5 h-5"></i>';
+        bfTitle.className = 'text-sm font-extrabold text-red-950 mt-0.5';
+        bfTitle.textContent = 'CASTIGADO: Sin derecho a desayuno';
+        bfSub.className = 'text-xs text-red-800 mt-0.5 leading-relaxed';
+        bfSub.textContent = `Ya acumulaste ${incidentsCount} incidencias esta quincena. Aunque llegues dentro de los 5 min de tolerancia no recibes desayuno hasta la próxima quincena.`;
+
+        alertBanner.className = 'rounded-2xl p-4 border-2 bg-red-50 border-red-400 text-red-950 shadow-sm flex items-start gap-3.5';
+        alertIcon.className = 'p-2.5 rounded-xl bg-red-600 text-white shrink-0';
+        alertIcon.innerHTML = '<i data-lucide="shield-alert" class="w-6 h-6"></i>';
+        alertTitle.textContent = `Límite alcanzado (${incidentsCount}/${maxInc} incidencias) • Sin Desayuno`;
+        alertMsg.textContent = `Has llegado al límite de incidencias de esta quincena. Estás castigado sin desayuno incluso si llegas dentro de los 5 minutos de tolerancia.`;
+
+      } else if (incidentsCount === maxInc - 1) {
+        bar.className = 'h-full rounded-full transition-all duration-500 bg-amber-500';
+
+        bfCard.className = 'rounded-2xl p-4 border bg-amber-50 border-amber-300 flex items-start gap-3';
+        bfIcon.className = 'w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0';
+        bfIcon.innerHTML = '<i data-lucide="coffee" class="w-5 h-5"></i>';
+        bfTitle.className = 'text-sm font-extrabold text-amber-950 mt-0.5';
+        bfTitle.textContent = `En riesgo (${incidentsCount}/${maxInc} incidencias)`;
+        bfSub.className = 'text-xs text-amber-900 mt-0.5 leading-relaxed';
+        bfSub.textContent = 'Si llegas puntual recibes desayuno. Si sumas una incidencia más (incluso dentro de 5 min) perderás el desayuno toda la quincena.';
+
+        alertBanner.className = 'rounded-2xl p-4 border-2 bg-amber-50 border-amber-400 text-amber-950 shadow-sm flex items-start gap-3.5';
+        alertIcon.className = 'p-2.5 rounded-xl bg-amber-500 text-white shrink-0';
+        alertIcon.innerHTML = '<i data-lucide="alert-triangle" class="w-6 h-6"></i>';
+        alertTitle.textContent = `¡Atención! Estás a 1 incidencia de llegar al límite (${incidentsCount}/${maxInc})`;
+        alertMsg.textContent = `Llevas ${incidentsCount} incidencias en esta quincena. Si acumulas una más (aunque sea dentro de los 5 min de tolerancia) quedarás sin desayuno.`;
+
+      } else if (incidentsCount > 0) {
+        bar.className = 'h-full rounded-full transition-all duration-500 bg-blue-500';
+
+        bfCard.className = 'rounded-2xl p-4 border bg-emerald-50 border-emerald-200 flex items-start gap-3';
+        bfIcon.className = 'w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0';
+        bfIcon.innerHTML = '<i data-lucide="coffee" class="w-5 h-5"></i>';
+        bfTitle.className = 'text-sm font-extrabold text-emerald-950 mt-0.5';
+        bfTitle.textContent = `Activo (${incidentsCount}/${maxInc} incidencias)`;
+        bfSub.className = 'text-xs text-emerald-800/90 mt-0.5 leading-relaxed';
+        bfSub.textContent = 'Tienes derecho a desayuno si llegas puntual o dentro de tus 5 min de tolerancia.';
+
+        alertBanner.className = 'rounded-2xl p-4 border-2 bg-blue-50 border-blue-300 text-blue-950 shadow-sm flex items-start gap-3.5';
+        alertIcon.className = 'p-2.5 rounded-xl bg-blue-600 text-white shrink-0';
+        alertIcon.innerHTML = '<i data-lucide="info" class="w-6 h-6"></i>';
+        alertTitle.textContent = `Tienes ${incidentsCount} incidencia registrada esta quincena (${incidentsCount}/${maxInc})`;
+        alertMsg.textContent = `Recuerda que antes del límite de ${maxInc} incidencias recibes desayuno dentro de los 5 min de tolerancia; al llegar a ${maxInc} se suspende el beneficio.`;
+
+      } else {
+        bar.className = 'h-full rounded-full transition-all duration-500 bg-emerald-500';
+
+        bfCard.className = 'rounded-2xl p-4 border bg-emerald-50 border-emerald-200 flex items-start gap-3';
+        bfIcon.className = 'w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0';
+        bfIcon.innerHTML = '<i data-lucide="coffee" class="w-5 h-5"></i>';
+        bfTitle.className = 'text-sm font-extrabold text-emerald-950 mt-0.5';
+        bfTitle.textContent = `Activo (0/${maxInc} incidencias)`;
+        bfSub.className = 'text-xs text-emerald-800/90 mt-0.5 leading-relaxed';
+        bfSub.textContent = 'Excelente asistencia. Recibes desayuno completo.';
+
+        alertBanner.className = 'hidden';
+      }
+
+      const allMyRecords = state.records
+        .filter(r => r.workerId === worker.id)
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      document.getElementById('workerHistoryCountBadge').textContent = `${allMyRecords.length} registros`;
+      const tbody = document.getElementById('workerHistoryTableBody');
+
+      if (allMyRecords.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">Aún no tienes marcaciones registradas.</td></tr>`;
+      } else {
+        tbody.innerHTML = allMyRecords.map(r => {
+          const [yy, mm, dd] = r.date.split('-');
+          const dayName = getSpanishDayName(r.date);
+
+          let entryBadge = `<span class="px-2.5 py-1 rounded-lg font-bold bg-emerald-100 text-emerald-800">Puntual</span>`;
+          if (r.entryType === 'tolerance') {
+            entryBadge = `<span class="px-2.5 py-1 rounded-lg font-bold bg-amber-100 text-amber-800">Tolerancia (+${r.lateMinutes}m)</span>`;
+          } else if (r.entryType === 'late') {
+            entryBadge = `<span class="px-2.5 py-1 rounded-lg font-bold bg-red-100 text-red-800">Tardanza (+${r.lateMinutes}m)</span>`;
+          }
+
+          const bfBadge = r.breakfastGranted
+            ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><i data-lucide="coffee" class="w-3 h-3"></i> Sí recibió</span>`
+            : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold bg-red-50 text-red-700 border border-red-200"><i data-lucide="ban" class="w-3 h-3"></i> Sin desayuno</span>`;
+
+          let exitBadge = `<span class="text-slate-400">Pendiente</span>`;
+          if (r.exit) {
+            exitBadge = r.exitType === 'early'
+              ? `<span class="px-2.5 py-1 rounded-lg font-bold bg-rose-100 text-rose-800">Salida Temprana</span>`
+              : `<span class="px-2.5 py-1 rounded-lg font-bold bg-slate-100 text-slate-800">Salida Puntual/Normal</span>`;
+          }
+
+          return `
+            <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors">
+              <td class="py-3 px-3 font-bold text-slate-800 dark:text-slate-100">${dayName}, ${dd}/${mm}/${yy}</td>
+              <td class="py-3 px-3 font-mono font-bold text-slate-900 dark:text-white">${r.entry ? to12h(r.entry) : '--:--'}</td>
+              <td class="py-3 px-3">${r.entry ? entryBadge : '<span class="text-slate-400">Sin entrada</span>'}</td>
+              <td class="py-3 px-3">${r.entry ? bfBadge : '-'}</td>
+              <td class="py-3 px-3 font-mono font-bold text-slate-900 dark:text-white">${r.exit ? to12h(r.exit) : '--:--'}</td>
+              <td class="py-3 px-3">${exitBadge}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. VISTA DE ADMINISTRADOR (RESUMEN, % SALIDAS, REPORTES Y QUINCENA)
+    // =========================================================================
+    function loginAdmin() {
+      const entered = document.getElementById('adminLoginPinInput').value.trim();
+      if (entered !== state.settings.adminPin) {
+        showToast('PIN de Administrador incorrecto');
+        return;
+      }
+      isAdminAuthenticated = true;
+      document.getElementById('adminLoginPinInput').value = '';
+      document.getElementById('adminLoginView').classList.add('hidden');
+      document.getElementById('adminDashboardView').classList.remove('hidden');
+
+      document.getElementById('reportReferenceDate').value = formatISO(new Date());
+      renderAdminDashboard();
+    }
+
+    function logoutAdmin() {
+      isAdminAuthenticated = false;
+      document.getElementById('adminDashboardView').classList.add('hidden');
+      document.getElementById('adminLoginView').classList.remove('hidden');
+    }
+
+    function switchAdminTab(tab) {
+      const tabs = ['overview', 'reports', 'settings'];
+      tabs.forEach(t => {
+        const el = document.getElementById(`admin${t.charAt(0).toUpperCase() + t.slice(1)}Tab`);
+        const btn = document.getElementById(`adminTab${t.charAt(0).toUpperCase() + t.slice(1)}Btn`);
+        if (t === tab) {
+          el.classList.remove('hidden');
+          btn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white shadow-xs flex items-center gap-1.5 transition-all cursor-pointer';
+        } else {
+          el.classList.add('hidden');
+          btn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5 transition-all cursor-pointer';
+        }
+      });
+
+      if (tab === 'reports') {
+        populateReportWorkerFilter();
+        onReportFilterChange();
+      } else if (tab === 'settings') {
+        renderAdminSettingsTab();
+      } else {
+        renderAdminDashboard();
+      }
+      lucide.createIcons();
+    }
+
+    function focusWorkerAttendanceInAdmin(workerId) {
+      const sel = document.getElementById('adminStaffFilterSelect');
+      const search = document.getElementById('adminStaffSearchInput');
+      if (search) search.value = '';
+      if (sel) sel.value = workerId;
+      renderAdminStaffAttendance();
+      const target = document.getElementById('adminFullStaffAttendanceSection');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function exportWorkerCSV(workerId) {
+      const w = state.workers.find(item => item.id === workerId);
+      if (!w) return;
+      let csv = '\uFEFFDNI,Trabajador,Quincena,Fecha,Entrada,Minutos_Retraso,Tipo_Llegada,Recibio_Desayuno,Salida,Estado_Salida\n';
+      const list = state.records
+        .filter(r => r.workerId === workerId)
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      list.forEach(r => {
+        const tipoLlegada = !r.entry ? 'SIN_ENTRADA' : r.entryType === 'punctual' ? 'PUNTUAL' : r.entryType === 'tolerance' ? 'TOLERANCIA_5M' : 'TARDANZA';
+        const des = !r.entry ? '-' : r.breakfastGranted ? 'SI' : 'NO';
+        const sal = !r.exit ? 'PENDIENTE' : r.exitType === 'early' ? 'SALIDA_TEMPRANA' : 'SALIDA_NORMAL';
+        csv += `"${w.dni}","${w.name}","${r.quincenaKey}","${r.date}","${r.entry || ''}",${r.lateMinutes},"${tipoLlegada}","${des}","${r.exit || ''}","${sal}"\n`;
+      });
+
+      const cleanName = w.name.replace(/\s+/g, '_');
+      downloadCsvBlob(csv, `Historial_Asistencia_${cleanName}_${w.dni}.csv`);
+    }
+
+    function populateAdminStaffFilterSelect() {
+      const sel = document.getElementById('adminStaffFilterSelect');
+      if (!sel) return;
+      const currentVal = sel.value || 'ALL';
+      sel.innerHTML = `<option value="ALL">Todo el personal</option>` +
+        state.workers.map(w => `<option value="${escapeHtml(w.id)}">${escapeHtml(w.name)} (${escapeHtml(w.dni)})</option>`).join('');
+      if ([...sel.options].some(o => o.value === currentVal)) {
+        sel.value = currentVal;
+      } else {
+        sel.value = 'ALL';
+      }
+    }
+
+    function renderAdminStaffAttendance() {
+      const container = document.getElementById('adminStaffAttendanceContainer');
+      if (!container) return;
+
+      const selectedWorkerId = document.getElementById('adminStaffFilterSelect')?.value || 'ALL';
+      const entryStatusFilter = document.getElementById('adminEntryStatusFilterSelect')?.value || 'ALL';
+      const searchText = (document.getElementById('adminStaffSearchInput')?.value || '').trim().toLowerCase();
+      const maxInc = state.settings.maxIncidents || 3;
+
+      const filteredWorkers = state.workers.filter(w => {
+        const matchesSelect = selectedWorkerId === 'ALL' || w.id === selectedWorkerId;
+        const matchesSearch = !searchText ||
+          w.name.toLowerCase().includes(searchText) ||
+          w.dni.toLowerCase().includes(searchText);
+        return matchesSelect && matchesSearch;
+      });
+
+      if (filteredWorkers.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-500 dark:text-slate-400">No se encontró personal con ese filtro.</div>`;
+        return;
+      }
+
+      container.innerHTML = filteredWorkers.map(w => {
+        const baseWorkerRecs = state.records
+          .filter(r => r.workerId === w.id)
+          .sort((a, b) => b.date.localeCompare(a.date));
+        const allRecs = entryStatusFilter === 'ALL'
+          ? baseWorkerRecs
+          : baseWorkerRecs.filter(r => r.entryType === entryStatusFilter);
+
+        const qRecs = getActiveQuincenaRecordsForWorker(w.id);
+        const qIncidents = qRecs.filter(r => r.countsIncident).length;
+        const punctualDays = allRecs.filter(r => r.entryType === 'punctual' && r.entry).length;
+        const toleranceDays = allRecs.filter(r => r.entryType === 'tolerance').length;
+        const lateDays = allRecs.filter(r => r.entryType === 'late').length;
+
+        const safeName = escapeHtml(w.name);
+        const safeDni = escapeHtml(w.dni);
+        const initials = w.name.split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase() || 'TR';
+
+        const rowsHtml = allRecs.length === 0
+          ? `<tr><td colspan="6" class="py-4 px-3 text-center text-slate-400 dark:text-slate-500">Sin marcaciones registradas para este colaborador.</td></tr>`
+          : allRecs.map(r => {
+              const [yy, mm, dd] = r.date.split('-');
+              const dayName = getSpanishDayName(r.date);
+
+              let entryBadge = `<span class="px-2 py-0.5 rounded-lg font-bold bg-emerald-100 text-emerald-800">Puntual</span>`;
+              if (r.entryType === 'tolerance') {
+                entryBadge = `<span class="px-2 py-0.5 rounded-lg font-bold bg-amber-100 text-amber-800">Tolerancia (+${r.lateMinutes}m)</span>`;
+              } else if (r.entryType === 'late') {
+                entryBadge = `<span class="px-2 py-0.5 rounded-lg font-bold bg-red-100 text-red-800">Tardanza (+${r.lateMinutes}m)</span>`;
+              }
+
+              const bfBadge = !r.entry
+                ? `<span class="text-slate-400">-</span>`
+                : r.breakfastGranted
+                  ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><i data-lucide="coffee" class="w-3 h-3"></i> Sí</span>`
+                  : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg font-bold bg-red-50 text-red-700 border border-red-200"><i data-lucide="ban" class="w-3 h-3"></i> No</span>`;
+
+              let exitBadge = `<span class="text-slate-400">Pendiente</span>`;
+              if (r.exit) {
+                exitBadge = r.exitType === 'early'
+                  ? `<span class="px-2 py-0.5 rounded-lg font-bold bg-rose-100 text-rose-800">Salida Temprana</span>`
+                  : `<span class="px-2 py-0.5 rounded-lg font-bold bg-slate-100 text-slate-800">Salida Normal</span>`;
+              }
+
+              return `
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors">
+                  <td class="py-2.5 px-3 font-bold text-slate-800 dark:text-slate-100">${dayName}, ${dd}/${mm}/${yy}</td>
+                  <td class="py-2.5 px-3 font-mono font-bold text-slate-900 dark:text-white">${r.entry ? to12h(r.entry) : '--:--'}</td>
+                  <td class="py-2.5 px-3">${r.entry ? entryBadge : '<span class="text-slate-400">Sin entrada</span>'}</td>
+                  <td class="py-2.5 px-3">${bfBadge}</td>
+                  <td class="py-2.5 px-3 font-mono font-bold text-slate-900 dark:text-white">${r.exit ? to12h(r.exit) : '--:--'}</td>
+                  <td class="py-2.5 px-3">${exitBadge}</td>
+                </tr>
+              `;
+            }).join('');
+
+        return `
+          <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 overflow-hidden">
+            <div class="p-4 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-600/15 dark:bg-blue-500/20 text-blue-700 dark:text-sky-300 font-extrabold text-xs flex items-center justify-center border border-blue-200/60 dark:border-blue-800/60">
+                  ${escapeHtml(initials)}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">${safeName}</h4>
+                    <span class="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">DNI: ${safeDni}</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded ${qIncidents >= maxInc ? 'bg-red-100 text-red-800' : qIncidents === maxInc - 1 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                      Quincena: ${qIncidents}/${maxInc} incid.
+                    </span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    Horario: <strong>${to12h(w.entryTime)}</strong> - <strong>${to12h(w.exitTime)}</strong> • Mostrando todas las asistencias: <strong>${allRecs.length}</strong>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50">Puntuales: ${punctualDays}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/50">Tolerancia: ${toleranceDays}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 border border-red-200/80 dark:border-red-800/50">Tarde: ${lateDays}</span>
+                <button onclick="exportWorkerCSV('${escapeHtml(w.id)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-emerald-950/60 text-slate-700 hover:text-emerald-700 dark:text-slate-200 dark:hover:text-emerald-300 border border-slate-200 dark:border-slate-700 inline-flex items-center gap-1 transition-colors cursor-pointer" title="Descargar historial completo de ${safeName}">
+                  <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                  <span>Excel</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto bg-white dark:bg-slate-900">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-slate-800/70">
+                    <th class="py-2.5 px-3">Fecha y Día</th>
+                    <th class="py-2.5 px-3">Entrada</th>
+                    <th class="py-2.5 px-3">Estado Llegada</th>
+                    <th class="py-2.5 px-3">Desayuno</th>
+                    <th class="py-2.5 px-3">Salida</th>
+                    <th class="py-2.5 px-3">Estado Salida</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs">
+                  ${rowsHtml}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderAdminDashboard() {
+      const qInfo = getQuincenaInfo(new Date());
+      document.getElementById('kpiTotalWorkers').textContent = state.workers.length;
+      document.getElementById('kpiQuincenaInfo').textContent = qInfo.label;
+
+      const maxInc = state.settings.maxIncidents || 3;
+      let atLimitCount = 0;
+      let punishedCount = 0;
+      let globalEarlyExits = 0;
+      let globalNormalExits = 0;
+
+      const alertsHtml = [];
+      const tableRowsHtml = [];
+
+      state.workers.forEach(w => {
+        const qRecs = getActiveQuincenaRecordsForWorker(w.id);
+        const incidents = qRecs.filter(r => r.countsIncident).length;
+
+        const allWorkerExits = state.records.filter(r => r.workerId === w.id && r.exit);
+        const earlyExits = allWorkerExits.filter(r => r.exitType === 'early').length;
+        const normalExits = allWorkerExits.filter(r => r.exitType === 'normal').length;
+        const totalExits = allWorkerExits.length;
+
+        globalEarlyExits += earlyExits;
+        globalNormalExits += normalExits;
+
+        const earlyPct = totalExits > 0 ? Math.round((earlyExits / totalExits) * 100) : 0;
+        const normalPct = totalExits > 0 ? Math.round((normalExits / totalExits) * 100) : 0;
+        const safeName = escapeHtml(w.name);
+        const safeDni = escapeHtml(w.dni);
+
+        if (incidents >= maxInc) {
+          punishedCount++;
+          alertsHtml.push(`
+            <div class="p-3.5 rounded-2xl bg-red-50 border border-red-300 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="ban" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-red-950">${safeName} • Castigado sin desayuno (${incidents}/${maxInc} incidencias)</p>
+                <p class="text-[11px] text-red-800 mt-0.5">Alcanzó el límite de ${maxInc} incidencias en la quincena. Pierde desayuno incluso si llega dentro de los 5 min.</p>
+              </div>
+            </div>
+          `);
+        } else if (incidents === maxInc - 1) {
+          atLimitCount++;
+          alertsHtml.push(`
+            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-amber-950">${safeName} • Al límite con ${incidents} incidencias (${incidents}/${maxInc})</p>
+                <p class="text-[11px] text-amber-800 mt-0.5">Está a 1 incidencia de perder el beneficio de desayuno por toda la quincena.</p>
+              </div>
+            </div>
+          `);
+        } else if (incidents > 0) {
+          alertsHtml.push(`
+            <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="info" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-blue-950">${safeName} • Con ${incidents} incidencia (${incidents}/${maxInc})</p>
+                <p class="text-[11px] text-blue-800 mt-0.5">Mantiene derecho a desayuno dentro de los 5 min de tolerancia.</p>
+              </div>
+            </div>
+          `);
+        }
+
+        const incBadge = incidents >= maxInc
+          ? `<span class="px-2.5 py-1 rounded-lg font-extrabold bg-red-600 text-white">${incidents} / ${maxInc} (Límite)</span>`
+          : incidents === maxInc - 1
+            ? `<span class="px-2.5 py-1 rounded-lg font-extrabold bg-amber-500 text-white">${incidents} / ${maxInc} (Al límite)</span>`
+            : `<span class="px-2.5 py-1 rounded-lg font-bold bg-slate-100 text-slate-800">${incidents} / ${maxInc}</span>`;
+
+        const bfStatus = incidents >= maxInc
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold bg-red-50 text-red-700 border border-red-200"><i data-lucide="ban" class="w-3 h-3"></i> Sin desayuno</span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><i data-lucide="coffee" class="w-3 h-3"></i> Con desayuno</span>`;
+
+        tableRowsHtml.push(`
+          <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50">
+            <td class="py-3 px-3">
+              <p class="font-extrabold text-slate-900 dark:text-white">${safeName}</p>
+              <p class="text-[10px] font-mono text-slate-400 dark:text-slate-500">DNI: ${safeDni}</p>
+            </td>
+            <td class="py-3 px-3 text-slate-600 dark:text-slate-300 font-semibold">${to12h(w.entryTime)} - ${to12h(w.exitTime)}</td>
+            <td class="py-3 px-3">${incBadge}</td>
+            <td class="py-3 px-3">${bfStatus}</td>
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-rose-600 dark:text-rose-400 w-9">${earlyPct}%</span>
+                <div class="w-20 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="bg-rose-500 h-full" style="width: ${earlyPct}%"></div>
+                </div>
+                <span class="text-[10px] text-slate-400 dark:text-slate-500">(${earlyExits})</span>
+              </div>
+            </td>
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-emerald-600 dark:text-emerald-400 w-9">${normalPct}%</span>
+                <div class="w-20 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="bg-emerald-500 h-full" style="width: ${normalPct}%"></div>
+                </div>
+                <span class="text-[10px] text-slate-400 dark:text-slate-500">(${normalExits})</span>
+              </div>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <button onclick="focusWorkerAttendanceInAdmin('${escapeHtml(w.id)}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/70 dark:hover:bg-blue-900/70 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-blue-800/60 text-[11px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer">
+                <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+                <span>Ver historial (${state.records.filter(r => r.workerId === w.id).length})</span>
+              </button>
+            </td>
+          </tr>
+        `);
+      });
+
+      document.getElementById('kpiAtLimitCount').textContent = atLimitCount;
+      document.getElementById('kpiPunishedCount').textContent = punishedCount;
+
+      const totalGlobalExits = globalEarlyExits + globalNormalExits;
+      const globalEarlyPct = totalGlobalExits > 0 ? Math.round((globalEarlyExits / totalGlobalExits) * 100) : 0;
+      const globalNormalPct = totalGlobalExits > 0 ? Math.round((globalNormalExits / totalGlobalExits) * 100) : 0;
+
+      document.getElementById('kpiGlobalEarlyExitPct').textContent = `${globalEarlyPct}%`;
+      document.getElementById('kpiGlobalNormalExitPct').textContent = `${globalNormalPct}%`;
+      document.getElementById('kpiGlobalEarlyExitBar').style.width = `${globalEarlyPct}%`;
+      document.getElementById('kpiGlobalNormalExitBar').style.width = `${globalNormalPct}%`;
+
+      document.getElementById('adminLiveAlertsList').innerHTML = alertsHtml.length > 0
+        ? alertsHtml.join('')
+        : `<p class="text-xs text-slate-400 dark:text-slate-500 col-span-2 py-2">Ningún trabajador presenta incidencias acumuladas en esta quincena.</p>`;
+
+      document.getElementById('adminAllWorkersTableBody').innerHTML = tableRowsHtml.join('');
+      renderSecurityLogs();
+      populateAdminStaffFilterSelect();
+      renderAdminStaffAttendance();
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // REPORTES: DIARIO, SEMANAL Y MENSUAL
+    // =========================================================================
+    function populateReportWorkerFilter() {
+      const sel = document.getElementById('reportWorkerFilter');
+      sel.innerHTML = `<option value="ALL">Todos los trabajadores</option>` +
+        state.workers.map(w => `<option value="${escapeHtml(w.id)}">${escapeHtml(w.name)} (${escapeHtml(w.dni)})</option>`).join('');
+    }
+
+    function onReportFilterChange() {
+      const type = document.getElementById('reportPeriodType').value;
+      const lbl = document.getElementById('reportDateInputLabel');
+      if (type === 'daily') lbl.textContent = 'Seleccionar Día';
+      else if (type === 'weekly') lbl.textContent = 'Fecha dentro de la Semana';
+      else lbl.textContent = 'Fecha dentro del Mes';
+      renderAdminReport();
+    }
+
+    function getReportFilteredRecords() {
+      const type = document.getElementById('reportPeriodType').value;
+      const refStr = document.getElementById('reportReferenceDate').value || formatISO(new Date());
+      const workerFilter = document.getElementById('reportWorkerFilter').value;
+
+      const [y, m, d] = refStr.split('-').map(Number);
+      const refDate = new Date(y, m - 1, d);
+
+      let startISO = refStr;
+      let endISO = refStr;
+      let rangeDesc = '';
+
+      if (type === 'daily') {
+        startISO = refStr;
+        endISO = refStr;
+        rangeDesc = `Día: ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+      } else if (type === 'weekly') {
+        const dayOfWeek = refDate.getDay();
+        const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+        const monday = new Date(refDate);
+        monday.setDate(refDate.getDate() + diffToMonday);
+        const sunday = new Date(monday);
+        sunday.setDate(monday.getDate() + 6);
+        startISO = formatISO(monday);
+        endISO = formatISO(sunday);
+        rangeDesc = `Semana: ${startISO} al ${endISO}`;
+      } else {
+        const firstDay = new Date(y, m - 1, 1);
+        const lastDay = new Date(y, m, 0);
+        startISO = formatISO(firstDay);
+        endISO = formatISO(lastDay);
+        rangeDesc = `Mes: ${String(m).padStart(2, '0')}/${y}`;
+      }
+
+      document.getElementById('reportRangeBadge').textContent = rangeDesc;
+
+      const filtered = state.records.filter(r => {
+        const inDate = r.date >= startISO && r.date <= endISO;
+        const inWorker = workerFilter === 'ALL' || r.workerId === workerFilter;
+        return inDate && inWorker;
+      }).sort((a, b) => b.date.localeCompare(a.date));
+
+      return { filtered, rangeDesc, workerFilter };
+    }
+
+    function renderAdminReport() {
+      const { filtered, workerFilter } = getReportFilteredRecords();
+      const workersToList = workerFilter === 'ALL'
+        ? state.workers
+        : state.workers.filter(w => w.id === workerFilter);
+
+      const summaryBody = document.getElementById('adminReportTableBody');
+      summaryBody.innerHTML = workersToList.map(w => {
+        const recs = filtered.filter(r => r.workerId === w.id);
+        const total = recs.length;
+        const punctual = recs.filter(r => r.entryType === 'punctual' && r.entry).length;
+        const tolerance = recs.filter(r => r.entryType === 'tolerance').length;
+        const late = recs.filter(r => r.entryType === 'late').length;
+        const withBf = recs.filter(r => r.entry && r.breakfastGranted).length;
+        const withoutBf = recs.filter(r => r.entry && !r.breakfastGranted).length;
+
+        const exits = recs.filter(r => r.exit);
+        const earlyExits = exits.filter(r => r.exitType === 'early').length;
+        const normalExits = exits.filter(r => r.exitType === 'normal').length;
+        const earlyPct = exits.length > 0 ? Math.round((earlyExits / exits.length) * 100) : 0;
+        const normalPct = exits.length > 0 ? Math.round((normalExits / exits.length) * 100) : 0;
+
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+            <td class="py-3 px-3 font-extrabold text-slate-900 dark:text-white">${escapeHtml(w.name)}</td>
+            <td class="py-3 px-3 text-center font-bold">${total}</td>
+            <td class="py-3 px-3 text-center font-bold text-emerald-600 dark:text-emerald-400">${punctual}</td>
+            <td class="py-3 px-3 text-center font-bold text-amber-600 dark:text-amber-400">${tolerance}</td>
+            <td class="py-3 px-3 text-center font-bold text-red-600 dark:text-red-400">${late}</td>
+            <td class="py-3 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400">${withBf}</td>
+            <td class="py-3 px-3 text-center font-bold text-red-700 dark:text-red-400">${withoutBf}</td>
+            <td class="py-3 px-3 text-center font-extrabold text-rose-600 dark:text-rose-400">${earlyPct}%</td>
+            <td class="py-3 px-3 text-center font-extrabold text-emerald-600 dark:text-emerald-400">${normalPct}%</td>
+          </tr>
+        `;
+      }).join('');
+
+      const detailBody = document.getElementById('adminReportDetailBody');
+      if (filtered.length === 0) {
+        detailBody.innerHTML = `<tr><td colspan="7" class="py-5 text-center text-slate-400 dark:text-slate-500">No hay marcaciones en este rango de fechas.</td></tr>`;
+      } else {
+        detailBody.innerHTML = filtered.map(r => {
+          const w = state.workers.find(item => item.id === r.workerId);
+          const name = w ? w.name : 'Trabajador';
+          const entryLbl = !r.entry ? 'Sin entrada' : r.entryType === 'punctual' ? 'Puntual' : r.entryType === 'tolerance' ? `Tolerancia (+${r.lateMinutes}m)` : `Tardanza (+${r.lateMinutes}m)`;
+          const exitLbl = !r.exit ? 'Sin salida' : r.exitType === 'early' ? 'Salida Temprana' : 'Salida Puntual/Normal';
+
+          return `
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+              <td class="py-2.5 px-3 font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(r.date)}</td>
+              <td class="py-2.5 px-3 font-bold text-slate-900 dark:text-white">${escapeHtml(name)}</td>
+              <td class="py-2.5 px-3 font-mono">${r.entry ? to12h(r.entry) : '--:--'}</td>
+              <td class="py-2.5 px-3">${entryLbl}</td>
+              <td class="py-2.5 px-3 font-bold ${!r.entry ? 'text-slate-400 dark:text-slate-500' : r.breakfastGranted ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}">${!r.entry ? '-' : r.breakfastGranted ? 'Sí' : 'No (Castigado/Tarde)'}</td>
+              <td class="py-2.5 px-3 font-mono">${r.exit ? to12h(r.exit) : '--:--'}</td>
+              <td class="py-2.5 px-3 font-semibold ${r.exitType === 'early' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-700 dark:text-slate-300'}">${exitLbl}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function exportReportCSV(scope) {
+      let csv = '\uFEFFDNI,Trabajador,Quincena,Fecha,Entrada,Minutos_Retraso,Tipo_Llegada,Recibio_Desayuno,Salida,Estado_Salida\n';
+      const activeQ = state.settings.activeQuincenaKey;
+      const list = scope === 'quincena'
+        ? state.records.filter(r => r.quincenaKey === activeQ)
+        : state.records;
+
+      list.sort((a, b) => b.date.localeCompare(a.date)).forEach(r => {
+        const w = state.workers.find(item => item.id === r.workerId);
+        if (!w) return;
+        const tipoLlegada = !r.entry ? 'SIN_ENTRADA' : r.entryType === 'punctual' ? 'PUNTUAL' : r.entryType === 'tolerance' ? 'TOLERANCIA_5M' : 'TARDANZA';
+        const des = !r.entry ? '-' : r.breakfastGranted ? 'SI' : 'NO';
+        const sal = !r.exit ? 'PENDIENTE' : r.exitType === 'early' ? 'SALIDA_TEMPRANA' : 'SALIDA_NORMAL';
+        csv += `"${w.dni}","${w.name}","${r.quincenaKey}","${r.date}","${r.entry || ''}",${r.lateMinutes},"${tipoLlegada}","${des}","${r.exit || ''}","${sal}"\n`;
+      });
+
+      downloadCsvBlob(csv, `Asistencia_OFICINA_24G_${activeQ}.csv`);
+    }
+
+    function exportCustomReportCSV() {
+      const { filtered } = getReportFilteredRecords();
+      let csv = '\uFEFFDNI,Trabajador,Fecha,Entrada,Minutos_Retraso,Tipo_Llegada,Recibio_Desayuno,Salida,Estado_Salida\n';
+      filtered.forEach(r => {
+        const w = state.workers.find(item => item.id === r.workerId);
+        if (!w) return;
+        const tipoLlegada = !r.entry ? 'SIN_ENTRADA' : r.entryType === 'punctual' ? 'PUNTUAL' : r.entryType === 'tolerance' ? 'TOLERANCIA_5M' : 'TARDANZA';
+        const des = !r.entry ? '-' : r.breakfastGranted ? 'SI' : 'NO';
+        const sal = !r.exit ? 'PENDIENTE' : r.exitType === 'early' ? 'SALIDA_TEMPRANA' : 'SALIDA_NORMAL';
+        csv += `"${w.dni}","${w.name}","${r.date}","${r.entry || ''}",${r.lateMinutes},"${tipoLlegada}","${des}","${r.exit || ''}","${sal}"\n`;
+      });
+      downloadCsvBlob(csv, `Reporte_Asistencia_${formatISO(new Date())}.csv`);
+    }
+
+    function downloadCsvBlob(csvContent, filename) {
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Reporte Excel (CSV) descargado');
+    }
+
+    // =========================================================================
+    // CONFIGURACIÓN ADMIN: PERSONAL, QUINCENA Y WI-FI
+    // =========================================================================
+    function renderAdminSettingsTab() {
+      const qInfo = getQuincenaInfo(new Date());
+      document.getElementById('settingsActiveQuincena').textContent = qInfo.label;
+      document.getElementById('adminAuthorizedIpInput').value = state.settings.authorizedIp || '';
+      document.getElementById('adminEnforceIpCheckbox').checked = Boolean(state.settings.enforceRealIp);
+      const dynChk = document.getElementById('adminRequireDynamicCodeCheckbox');
+      if (dynChk) dynChk.checked = Boolean(state.settings.requireDynamicCode);
+      document.getElementById('adminNewPinInput').value = state.settings.adminPin || '1234';
+      if (detectedPublicIp) {
+        document.getElementById('adminDetectedIpText').textContent = detectedPublicIp;
+      }
+
+      const list = document.getElementById('adminEmployeesManageList');
+      list.innerHTML = state.workers.map(w => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeHtml(w.name)} <span class="font-mono font-normal text-slate-500 dark:text-slate-400">• DNI: ${escapeHtml(w.dni)} • PIN: ${escapeHtml(w.pin)}</span></p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Entrada: <strong>${to12h(w.entryTime)}</strong> • Salida: <strong>${to12h(w.exitTime)}</strong></p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="startEditEmployee('${escapeHtml(w.id)}')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-blue-50 dark:bg-slate-900 dark:hover:bg-blue-950/60 text-blue-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700 text-[11px] font-bold transition-colors cursor-pointer">
+              Editar
+            </button>
+            ${state.workers.length > 1 ? `
+              <button onclick="removeEmployee('${escapeHtml(w.id)}')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-red-50 dark:bg-slate-900 dark:hover:bg-red-950/60 text-red-600 dark:text-red-400 border border-slate-200 dark:border-slate-700 text-[11px] font-bold transition-colors cursor-pointer">
+                Eliminar
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function startEditEmployee(id) {
+      const w = state.workers.find(item => item.id === id);
+      if (!w) return;
+      document.getElementById('editingEmpId').value = w.id;
+      document.getElementById('empFormTitle').textContent = `Editando a: ${w.name}`;
+      document.getElementById('cancelEditEmpBtn').classList.remove('hidden');
+      document.getElementById('newEmpName').value = w.name;
+      document.getElementById('newEmpDni').value = w.dni;
+      document.getElementById('newEmpPin').value = w.pin;
+      document.getElementById('newEmpEntry').value = w.entryTime;
+      document.getElementById('newEmpExit').value = w.exitTime;
+      document.getElementById('saveEmpBtn').textContent = 'Actualizar';
+    }
+
+    function cancelEditEmployee() {
+      document.getElementById('editingEmpId').value = '';
+      document.getElementById('empFormTitle').textContent = '+ Registrar Nuevo Trabajador';
+      document.getElementById('cancelEditEmpBtn').classList.add('hidden');
+      document.getElementById('newEmpName').value = '';
+      document.getElementById('newEmpDni').value = '';
+      document.getElementById('newEmpPin').value = '';
+      document.getElementById('newEmpEntry').value = '08:00';
+      document.getElementById('newEmpExit').value = '17:00';
+      document.getElementById('saveEmpBtn').textContent = 'Guardar Personal';
+    }
+
+    function saveEmployeeForm() {
+      const editId = document.getElementById('editingEmpId').value.trim();
+      const name = document.getElementById('newEmpName').value.trim();
+      const dni = document.getElementById('newEmpDni').value.trim();
+      const rawPin = document.getElementById('newEmpPin').value.trim() || '1234';
+      const pin = rawPin.padEnd(4, '0').slice(0, 4);
+      const entryTime = document.getElementById('newEmpEntry').value || '08:00';
+      const exitTime = document.getElementById('newEmpExit').value || '17:00';
+
+      if (!name || !dni) {
+        showToast('Ingresa el nombre y DNI del trabajador');
+        return;
+      }
+
+      const duplicateDni = state.workers.find(w => w.dni === dni && w.id !== editId);
+      if (duplicateDni) {
+        showToast(`El DNI ${dni} ya pertenece a ${duplicateDni.name}`);
+        return;
+      }
+
+      if (editId) {
+        const idx = state.workers.findIndex(w => w.id === editId);
+        if (idx !== -1) {
+          state.workers[idx] = { ...state.workers[idx], name, dni, pin, entryTime, exitTime };
+          persistState();
+          cancelEditEmployee();
+          renderAdminSettingsTab();
+          populateWorkerLoginSelect();
+          if (authenticatedWorkerId === editId) renderWorkerDashboard();
+          showToast(`Datos de ${name} actualizados`);
+        }
+        return;
+      }
+
+      state.workers.push({
+        id: 'emp_' + Date.now(),
+        name,
+        dni,
+        pin,
+        entryTime,
+        exitTime
+      });
+      persistState();
+      cancelEditEmployee();
+      renderAdminSettingsTab();
+      populateWorkerLoginSelect();
+      showToast(`Trabajador ${name} registrado`);
+    }
+
+    function removeEmployee(id) {
+      if (state.workers.length <= 1) return;
+      state.workers = state.workers.filter(w => w.id !== id);
+      state.records = state.records.filter(r => r.workerId !== id);
+      if (authenticatedWorkerId === id) logoutWorker();
+      if (document.getElementById('editingEmpId').value === id) cancelEditEmployee();
+      persistState();
+      renderAdminSettingsTab();
+      populateWorkerLoginSelect();
+      showToast('Trabajador eliminado');
+    }
+
+    function resetQuincenaNow() {
+      const activeQ = state.settings.activeQuincenaKey;
+      const currentIds = state.records.filter(r => r.quincenaKey === activeQ).map(r => r.id);
+      const existingArchived = new Set(state.settings.manualResetOffsetIds || []);
+      currentIds.forEach(id => existingArchived.add(id));
+      state.settings.manualResetOffsetIds = Array.from(existingArchived);
+
+      persistState();
+      renderAdminDashboard();
+      if (authenticatedWorkerId) renderWorkerDashboard();
+      showToast('Quincena cerrada: todos los contadores e incidencias volvieron a 0');
+    }
+
+    async function bindCurrentIpToOffice() {
+      if (!detectedPublicIp) {
+        showToast('Detectando IP pública actual...');
+        await detectOfficePublicIp(false);
+      }
+      if (detectedPublicIp) {
+        document.getElementById('adminAuthorizedIpInput').value = detectedPublicIp;
+        const enforceChk = document.getElementById('adminEnforceIpCheckbox');
+        if (enforceChk) enforceChk.checked = true;
+        state.settings.authorizedIp = detectedPublicIp;
+        state.settings.enforceRealIp = true;
+        persistState();
+        updateNetworkUI();
+        showToast(`IP ${detectedPublicIp} vinculada y bloqueo externo ACTIVADO`);
+      } else {
+        showToast('No se pudo detectar la IP pública. Verifica tu internet e intenta de nuevo.');
+      }
+    }
+
+    function saveAdminNetworkAndPin(autoEnableIp = false) {
+      const ipVal = document.getElementById('adminAuthorizedIpInput').value.trim();
+      const enforceChk = document.getElementById('adminEnforceIpCheckbox');
+      if (autoEnableIp && ipVal !== '' && enforceChk) {
+        enforceChk.checked = true;
+      }
+      state.settings.authorizedIp = ipVal;
+      state.settings.enforceRealIp = enforceChk ? enforceChk.checked : false;
+      const dynChk = document.getElementById('adminRequireDynamicCodeCheckbox');
+      if (dynChk) state.settings.requireDynamicCode = dynChk.checked;
+      const newPin = document.getElementById('adminNewPinInput').value.trim();
+      if (newPin.length >= 4) {
+        state.settings.adminPin = newPin;
+      }
+      persistState();
+      updateNetworkUI();
+      showToast('Configuración guardada y aplicada al instante');
+    }
+
+    function downloadJsonBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Respaldo_Asistencia_OFICINA_24G_${formatISO(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Respaldo JSON descargado');
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!Array.isArray(imported.workers) || !Array.isArray(imported.records) || !imported.settings) {
+            showToast('Archivo JSON inválido');
+            return;
+          }
+          state = imported;
+          persistState();
+          populateWorkerLoginSelect();
+          updateNetworkUI();
+          renderAdminDashboard();
+          renderAdminSettingsTab();
+          if (authenticatedWorkerId) renderWorkerDashboard();
+          showToast('Respaldo JSON importado correctamente');
+        } catch (err) {
+          showToast('Error al leer el archivo JSON');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function clearAllAttendanceRecords() {
+      state.records = [];
+      state.settings.manualResetOffsetIds = [];
+      persistState();
+      renderAdminDashboard();
+      if (authenticatedWorkerId) renderWorkerDashboard();
+      showToast('Todas las asistencias fueron borradas (0 registros)');
+    }
+
+    function resetAllDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = buildInitialSeedData();
+      persistState();
+      cancelEditEmployee();
+      authenticatedWorkerId = null;
+      logoutWorker();
+      updateNetworkUI();
+      renderAdminDashboard();
+      renderAdminSettingsTab();
+      showToast('Datos iniciales restaurados');
+    }
+
+    // =========================================================================
+    // 6. NAVEGACIÓN TOP Y UTILIDADES
+    // =========================================================================
+    function switchTopMode(mode) {
+      const workerSec = document.getElementById('workerSection');
+      const adminSec = document.getElementById('adminSection');
+      const btnW = document.getElementById('navWorkerModeBtn');
+      const btnA = document.getElementById('navAdminModeBtn');
+
+      if (mode === 'worker') {
+        workerSec.classList.remove('hidden');
+        adminSec.classList.add('hidden');
+        btnW.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-blue-600 text-white shadow flex items-center gap-1.5 cursor-pointer';
+        btnA.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-300 hover:text-white flex items-center gap-1.5 cursor-pointer';
+        detectOfficePublicIp(false, state.settings.enforceRealIp);
+        if (authenticatedWorkerId) renderWorkerDashboard();
+      } else {
+        workerSec.classList.add('hidden');
+        adminSec.classList.remove('hidden');
+        btnA.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-blue-600 text-white shadow flex items-center gap-1.5 cursor-pointer';
+        btnW.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-300 hover:text-white flex items-center gap-1.5 cursor-pointer';
+        if (isAdminAuthenticated) renderAdminDashboard();
+      }
+      lucide.createIcons();
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', 'translate-y-4');
+      }, 3000);
+    }
+
+    window.addEventListener('online', () => {
+      detectOfficePublicIp(false, true);
+    });
+
+    window.addEventListener('offline', () => {
+      detectedPublicIp = null;
+      isNetworkInitialCheckDone = true;
+      updateNetworkUI();
+    });
+
+    window.addEventListener('focus', () => {
+      detectOfficePublicIp(false, state.settings.enforceRealIp);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        detectOfficePublicIp(false, state.settings.enforceRealIp);
+        updateWorkerLiveClock();
+      }
+    });
+
+    if (navigator.connection) {
+      navigator.connection.addEventListener('change', () => {
+        detectOfficePublicIp(false, true);
+      });
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        try {
+          state = JSON.parse(e.newValue);
+          populateWorkerLoginSelect();
+          updateNetworkUI();
+          if (authenticatedWorkerId) renderWorkerDashboard();
+          if (isAdminAuthenticated) renderAdminDashboard();
+        } catch (err) {
+          console.error('Error sincronizando pestaña:', err);
+        }
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      applyThemeMode(savedTheme);
+      const qInfo = getQuincenaInfo(getTrustedNow());
+      document.getElementById('quincenaHeaderBadge').textContent = qInfo.shortLabel;
+      populateWorkerLoginSelect();
+      updateNetworkUI();
+      updateWorkerLiveClock();
+      detectOfficePublicIp(false);
+      setInterval(updateWorkerLiveClock, 1000);
+      setInterval(() => detectOfficePublicIp(false), 3000);
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
